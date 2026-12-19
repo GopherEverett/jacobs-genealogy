@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacobs / Chastain fan chart — eight generations</title>
+<style>
+  :root { color-scheme: light dark; }
+  .viz-root{
+    color-scheme: light;
+    --surface-1:#ffffff;
+    --surface-2:#f6f4f0;
+    --text-primary:#191919;
+    --text-secondary:#666666;
+    --rule:#dcd7cf;
+    --g-confirmed:#257de0;
+    --g-likely:#f47230;
+    --g-hypothesis:#00b894;
+    --g-blank:#ffffff;
+    --blank-ink:#b03a3a;
+    --empty:#efece7;
+    --empty-ink:#b8b2a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])) .viz-root{
+      color-scheme: dark;
+      --surface-1:#191919;
+      --surface-2:#211f1d;
+      --text-primary:#efefef;
+      --text-secondary:#9c9c9c;
+      --rule:#3a3733;
+      --g-confirmed:#338ced;
+      --g-likely:#e76624;
+      --g-hypothesis:#00a888;
+      --g-blank:#191919;
+      --blank-ink:#eb6263;
+      --empty:#242220;
+      --empty-ink:#5d5952;
+    }
+  }
+  :root[data-theme="dark"] .viz-root{
+    color-scheme: dark;
+    --surface-1:#191919; --surface-2:#211f1d; --text-primary:#efefef;
+    --text-secondary:#9c9c9c; --rule:#3a3733;
+    --g-confirmed:#338ced; --g-likely:#e76624; --g-hypothesis:#00a888;
+    --g-blank:#191919; --blank-ink:#eb6263; --empty:#242220; --empty-ink:#5d5952;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-2);font:15px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  .viz-root{background:var(--surface-2);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
+  header{max-width:900px;margin:0 auto 18px}
+  h1{font-size:25px;margin:0 0 4px;font-weight:600;letter-spacing:.2px}
+  .sub{color:var(--text-secondary);font-size:14px;margin:0}
+  .bar{max-width:900px;margin:18px auto 10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px}
+  .key{display:inline-flex;align-items:center;gap:7px;color:var(--text-primary)}
+  .sw{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}
+  .controls{margin-left:auto;display:flex;gap:8px}
+  button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--rule);
+    background:var(--surface-1);color:var(--text-primary);border-radius:7px;cursor:pointer}
+  button:hover{border-color:var(--text-secondary)}
+  .stage{max-width:900px;margin:0 auto;background:var(--surface-1);border:1px solid var(--rule);
+    border-radius:12px;position:relative;overflow:hidden}
+  svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  svg.drag{cursor:grabbing}
+  .wedge{stroke:var(--surface-1);stroke-width:2;transition:opacity .12s}
+  .wedge.hit{opacity:.78}
+  .lbl{font-size:12.5px;fill:var(--text-primary);pointer-events:none;font-weight:500}
+  .lbl.on-fill{fill:#ffffff}
+  .lbl.spill{fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);
+    stroke-width:3.2px;stroke-linejoin:round}
+  .dt{font-size:10.5px;fill:var(--text-secondary);pointer-events:none}
+  .dt.on-fill{fill:rgba(255,255,255,.88)}
+  .tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;max-width:330px;
+    background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:10px 12px;
+    box-shadow:0 6px 22px rgba(0,0,0,.16);font-size:13px;line-height:1.45;z-index:5}
+  .tip h4{margin:0 0 2px;font-size:14px}
+  .tip .meta{color:var(--text-secondary);font-size:12px;margin:0 0 6px}
+  .tip p{margin:0;color:var(--text-primary)}
+  .tip .grade{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.7px;color:var(--text-secondary)}
+  .counts{max-width:900px;margin:16px auto 0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+  .cell{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:9px 10px}
+  .cell b{display:block;font-size:19px;font-weight:600;line-height:1.1}
+  .cell span{font-size:11.5px;color:var(--text-secondary)}
+  .note{max-width:900px;margin:20px auto 0;color:var(--text-secondary);font-size:13.5px}
+  table{max-width:900px;margin:18px auto 0;width:100%;border-collapse:collapse;font-size:13px;
+    background:var(--surface-1);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-secondary);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="viz-root">
+
+<header>
+  <h1>Jacobs and Chastain — eight generations</h1>
+  <p class="sub">Every wedge is coloured by how well it is evidenced, not by which branch it belongs to.
+  The gaps are the finding.</p>
+</header>
+
+<div class="bar">
+  <div class="legend" id="legend"></div>
+  <div class="controls">
+    <button id="tableBtn" aria-expanded="false">Table view</button>
+    <button id="themeBtn">Dark</button>
+    <button id="resetBtn">Reset zoom</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <svg id="fan" viewBox="0 0 1200 1200" role="img"
+       aria-label="Fan chart of eight generations of ancestors, coloured by evidence grade"></svg>
+  <div class="tip" id="tip" role="status"></div>
+</div>
+
+<div class="counts" id="counts"></div>
+
+<p class="note" id="note"></p>
+
+<table id="tbl" hidden>
+  <thead><tr><th>Gen</th><th>Ancestor</th><th>Dates</th><th>Evidence</th><th>Note</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const P = {
+1:["John Andrew Jacobs","","confirmed","Home person."],
+2:["John Barry Jacobs","b. 1942","confirmed","Named with both parents on the 1964 marriage record."],
+3:["Peggy Judine Chastain","b. 1939","confirmed","Named with both parents on the 1964 marriage record."],
+4:["Curtis Leon Jacobs","1923\u20132014","confirmed","Born at Boaz, Alabama. WWII draft card; the 1941 marriage index names his parents."],
+5:["Mildred Lorene Mashburn","1918\u20132019","confirmed","Died aged 101, the youngest of 13 children. Her obituary names her parents."],
+6:["Forney Crate Chastain","1906\u20131980","confirmed","Born in Jackson County, Alabama. Retired from Republic Steel after 25 years."],
+7:["Mertie Undine Quinn","1910\u20131999","confirmed","The 1964 marriage record names her parents. Sister of Pvt John V. Quinn, killed at the Bulge."],
+8:["\u2018Rev.\u2019 General Jacobs","1904\u20131989","confirmed","A minister. Named as husband on five of his children's marriage records."],
+9:["Alma R. Bearden","","confirmed","Named on her children's marriage records. Her own parents are unknown."],
+10:["Ozias Almerene Mashburn","1866\u20131937","confirmed","Born in Tennessee, died at Boaz. Named as Noah's son on the 1880 census."],
+11:["Dolly Alice Baker","","confirmed","Named on her husband's death record. Her own parents are unknown."],
+12:["Tilton Perino Chastain","1877\u20131951","likely","Three agreeing sources place him as Forney's father, but no single record names both."],
+13:["Louise Delania Johnson","1880\u20131958","likely","Married 1898 in Jackson County, Alabama."],
+14:["Henry Edgar Quinn","1878\u20131971","confirmed","On his 1900 census page the parents' birthplace columns are blank while everyone else's are filled."],
+15:["Sara Alice Black","1883\u20131971","likely","Born in Georgia. Her parents are unknown."],
+16:["James J. \u2018Can\u2019 Jacobs","1854\u20131939","confirmed","Filed Eastern Cherokee application No. 9575. Born 18 March 1854 at Rodentown."],
+17:["Mary Jane Upton","","confirmed","Married 1879 at Fort Payne. Named on their son's death record."],
+20:["Noah Mashburn","","confirmed","Married Rody Holden, 7 August 1848, Gilmer County, Georgia. Confederate service cards, 1862."],
+21:["Rody (Rhoda) Holden","","confirmed","Married Noah Mashburn in 1848, Gilmer County, Georgia."],
+24:["Wm Henry Harrison Chastain","1840\u20131883","likely","Born at Gainesville, Hall County, Georgia. Of prime Civil War age; service not yet checked."],
+25:["Georgia Ann E. Tanner","1850\u20131932","likely","Her Alabama pension application names her father as killed in battle."],
+28:["John Quinn","","likely","Named only on his son's 1971 death index. A brick wall."],
+29:["Nancy McHugh","","likely","Named only on her son's 1971 death index. A brick wall."],
+32:["no father ever named","","blank","The empty wedge. Five records across 138 years \u2014 Margaret's memorial, her daughter Polly's memorial, James's sworn 1906 application, Polly's 1872 marriage bond and John H.'s 1870 bond \u2014 all leave the father's name out. The one court series that would have held a bastardy proceeding was never filmed."],
+33:["Margaret Jacoups","1830\u20131899","confirmed","Raised by the Rodens. Buried at Liberty, Rodentown; her stone matches the date sworn in 1906 to the day. A federal commission refused her son's claim on the ground that she had been a slave."],
+48:["Wm Cunningham Chastain Sr","1820\u20131900","hypothesis","From a shared tree only. Recorded as a Civil War soldier and a slave owner; both unsourced."],
+49:["Nancy Mayfield","1819\u20131883","hypothesis","Married 1840, Hall County, Georgia. Shared tree only."],
+50:["John T. Tanner","d. 1862\u201365","likely","\u2018Killed in battle\u2019 on his widow's sworn pension form. The national index holds no matching man; his regiment is unknown."],
+51:["Sarah A. Tanner","","confirmed","Heads her own household in the 1880 Jackson County census, next door to the Chastains."],
+66:["John Jacoups","","hypothesis","Named once, by his grandson, in a letter of January 1908. Said to have lived among the Cherokees from 1835 and gone west in 1854."],
+67:["\u2014 unnamed \u2014","","hypothesis","\u2018I do not know my Grand Mother's name.\u2019 Two neighbours swore in 1906 to what had always been said of her. No record can test it."],
+96:["Abraham Chastain Jr","1793\u20131863","hypothesis","War of 1812 veteran; sheriff in Georgia, 1832. Shared tree only."],
+97:["Martha Swafford","1800\u20131850","hypothesis","Married 1815. Shared tree only."],
+192:["Abraham Chastain Sr","1750\u20131821","hypothesis","Said to be born at Manakin, Goochland County, Virginia \u2014 the Huguenot settlement. His 1823 estate settlement is a real record; the Manakin link is not. The 1886 Manakin records name many Chastains, but no Abraham."],
+193:["Mary C. Robertson","1753\u20131796","hypothesis","Thirteen children. Shared tree only."]
+};
+
+const GRADE = {
+  confirmed:{label:"Confirmed", v:"--g-confirmed", desc:"a record naming it exists and we have seen it"},
+  likely:{label:"Likely", v:"--g-likely", desc:"strong indirect evidence, or several agreeing sources"},
+  hypothesis:{label:"Hypothesis", v:"--g-hypothesis", desc:"a guess worth testing \u2014 usually a shared tree"},
+  blank:{label:"Never named", v:"--blank-ink", desc:"searched for, and absent from every record"},
+  empty:{label:"Not yet reached", v:"--empty-ink", desc:"no research has got this far"}
+};
+
+const RINGS = 8;
+const R = [0, 58, 112, 166, 226, 290, 358, 430, 506];
+const CX = 600, CY = 600;
+const TAU = Math.PI*2;
+
+const svgNS = "http://www.w3.org/2000/svg";
+const fan = document.getElementById("fan");
+const g = document.createElementNS(svgNS,"g");
+fan.appendChild(g);
+const gW = document.createElementNS(svgNS,"g");   // wedges, painted first
+const gL = document.createElementNS(svgNS,"g");   // labels, always on top
+gL.setAttribute("pointer-events","none");
+g.appendChild(gW); g.appendChild(gL);
+
+function pol(a, r){ return [CX + r*Math.cos(a), CY + r*Math.sin(a)]; }
+
+function wedgePath(a0,a1,r0,r1){
+  if(r0===0){
+    const [x0,y0]=pol(a0,r1), [x1,y1]=pol(a1,r1);
+    const big = (a1-a0)>Math.PI?1:0;
+    return `M ${CX} ${CY} L ${x0} ${y0} A ${r1} ${r1} 0 ${big} 1 ${x1} ${y1} Z`;
+  }
+  const [x0,y0]=pol(a0,r0), [x1,y1]=pol(a1,r0);
+  const [x2,y2]=pol(a1,r1), [x3,y3]=pol(a0,r1);
+  const big = (a1-a0)>Math.PI?1:0;
+  return `M ${x0} ${y0} L ${x3} ${y3} A ${r1} ${r1} 0 ${big} 1 ${x2} ${y2} L ${x1} ${y1} A ${r0} ${r0} 0 ${big} 0 ${x0} ${y0} Z`;
+}
+
+function deg(a){ return a*180/Math.PI; }
+
+function fit(txt, max){
+  // width estimate for the serif stack at 12.5px
+  const per = 5.7, w = t => t.length*per;
+  if (w(txt) <= max) return txt;
+  let parts = txt.split(/\s+/).filter(Boolean);
+  if (/^(Sr|Jr|II|III)\.?$/.test(parts[parts.length-1])) parts = parts.slice(0,-1); // "Chastain Sr" -> "Chastain"
+  if (parts.length > 1){
+    const last = parts[parts.length-1];
+    const initial = parts[0][0] + ". " + last;       // O. Mashburn
+    if (w(initial) <= max) return initial;
+    if (w(last) <= max) return last;                 // Mashburn
+    txt = last;
+  }
+  const n = Math.max(3, Math.floor(max/per) - 1);
+  return txt.slice(0, n).trim() + "\u2026";
+}
+
+const tip = document.getElementById("tip");
+const stage = document.getElementById("stage");
+
+function show(evt, n){
+  const rec = P[n];
+  const gr = rec ? rec[2] : "empty";
+  const G = GRADE[gr];
+  const name = rec ? rec[0] : "\u2014";
+  const dates = rec ? rec[1] : "";
+  const note = rec ? rec[3] : "Nobody has been identified in this position. It is not a dead end, only unworked.";
+  const gen = Math.floor(Math.log2(n)) + 1;
+  tip.innerHTML = `<h4>${name}</h4>
+    <p class="meta">Generation ${gen}${dates?" \u00b7 "+dates:""}</p>
+    <p>${note}</p>
+    <p style="margin-top:7px"><span class="grade">
+      <span class="sw" style="background:var(${G.v})"></span>${G.label}</span></p>`;
+  const b = stage.getBoundingClientRect();
+  let x = evt.clientX - b.left + 14, y = evt.clientY - b.top + 14;
+  tip.style.opacity = 1;
+  const t = tip.getBoundingClientRect();
+  if (x + t.width > b.width - 8) x = evt.clientX - b.left - t.width - 14;
+  if (y + t.height > b.height - 8) y = Math.max(8, evt.clientY - b.top - t.height - 14);
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+function hide(){ tip.style.opacity = 0; }
+
+const tally = {confirmed:0, likely:0, hypothesis:0, blank:0, empty:0};
+const perGen = [];
+
+for(let ring=1; ring<=RINGS; ring++){
+  const count = 2**(ring-1);
+  const span = TAU/count;
+  const r0 = R[ring-1], r1 = R[ring];
+  let filled = 0;
+  for(let i=0;i<count;i++){
+    const n = count + i;
+    const rec = P[n];
+    const gr = rec ? rec[2] : "empty";
+    if (rec && gr!=="blank") filled++;
+    tally[gr]++;
+    const a0 = -Math.PI/2 + i*span, a1 = a0 + span;
+    let path;
+    if(ring===1){
+      path = document.createElementNS(svgNS,"circle");
+      path.setAttribute("cx",CX); path.setAttribute("cy",CY); path.setAttribute("r",r1);
+    } else {
+      path = document.createElementNS(svgNS,"path");
+      path.setAttribute("d", wedgePath(a0,a1,r0,r1));
+    }
+    path.setAttribute("class","wedge");
+    const solid = (gr==="confirmed"||gr==="likely"||gr==="hypothesis");
+    path.setAttribute("fill", solid ? `var(${GRADE[gr].v})`
+                       : (gr==="blank" ? "var(--g-blank)" : "var(--empty)"));
+    if(gr==="blank"){
+      path.setAttribute("stroke","var(--blank-ink)");
+      path.setAttribute("stroke-width","2.5");
+      path.setAttribute("stroke-dasharray","7 5");
+    }
+    path.dataset.n = n;
+    gW.appendChild(path);
+
+    if(!rec) continue;
+    // label
+    const mid = (a0+a1)/2;
+    const radial = ring >= 4;
+    let outer = r1;
+    if(radial){
+      let lo = 2*n, hi = 2*n+1, k = ring+1;
+      while(k<=RINGS){
+        let any=false;
+        for(let m=lo;m<=hi;m++) if(P[m]) {any=true;break;}
+        if(any) break;
+        outer = R[k]; k++; lo*=2; hi=hi*2+1;
+      }
+    }
+    const t = document.createElementNS(svgNS,"text");
+    const onFill = solid;
+    t.setAttribute("class","lbl"+(onFill?" on-fill":""));
+    if(ring===1){
+      t.setAttribute("x",CX); t.setAttribute("y",CY-4);
+      t.setAttribute("text-anchor","middle");
+    } else if(!radial){
+      const rm = (r0+r1)/2;
+      const [x,y] = pol(mid, rm);
+      t.setAttribute("x",x); t.setAttribute("y",y+(rec[1]?-3:4));
+      t.setAttribute("text-anchor","middle");
+      let rot = deg(mid)+90;
+      if (rot>90 && rot<270) rot -= 180;
+      t.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+    } else {
+      const left = Math.cos(mid) < 0;
+      // run outward through at most one empty ring, never past the chart's edge
+      // the outermost ring may run into the margin; inner rings only into one empty ring
+      const cap = (ring === RINGS) ? R[RINGS] + 86
+                                   : Math.min(outer, R[ring+1], R[RINGS]-6);
+      const spill = cap > r1 + 12 && (outer > r1 || ring === RINGS);
+      const start = r0 + 7;
+      const end   = spill ? cap : r1 - 7;
+      const rr = start;
+      const [x,y] = pol(mid, rr);
+      t.setAttribute("x",x); t.setAttribute("y",y+3.5);
+      t.setAttribute("text-anchor", left ? "end" : "start");
+      let rot = deg(mid);
+      if (left) rot -= 180;
+      t.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+      if (spill) t.setAttribute("class","lbl spill"); // crosses fill and empty: dark ink + halo
+      t.dataset.span = (end - start);
+    }
+    const avail = ring===1 ? 150
+                : (radial ? (+t.dataset.span || (r1-r0-14))
+                          : (span*((r0+r1)/2) - 10));
+    t.textContent = fit(rec[0], avail);
+    gL.appendChild(t);
+
+    if(rec[1] && ring<=3){
+      const rm = (r0+r1)/2;
+      const [x,y] = (ring===1) ? [CX, CY+14] : pol(mid, rm);
+      const d = document.createElementNS(svgNS,"text");
+      d.setAttribute("class","dt"+(onFill?" on-fill":""));
+      d.setAttribute("text-anchor","middle");
+      d.setAttribute("x", ring===1?CX:x); d.setAttribute("y", ring===1?CY+14:y+12);
+      if(ring>1){
+        let rot = deg(mid)+90;
+        if (rot>90 && rot<270) rot -= 180;
+        d.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+      }
+      d.textContent = rec[1];
+      gL.appendChild(d);
+    }
+  }
+  perGen.push({gen:ring, filled, of:count});
+}
+
+g.addEventListener("mousemove", e=>{
+  const p = e.target.closest(".wedge");
+  document.querySelectorAll(".wedge.hit").forEach(w=>w.classList.remove("hit"));
+  if(!p){ hide(); return; }
+  p.classList.add("hit");
+  show(e, +p.dataset.n);
+});
+g.addEventListener("mouseleave", ()=>{ hide();
+  document.querySelectorAll(".wedge.hit").forEach(w=>w.classList.remove("hit")); });
+
+// legend
+const legend = document.getElementById("legend");
+["confirmed","likely","hypothesis","blank","empty"].forEach(k=>{
+  const G = GRADE[k];
+  const s = document.createElement("span");
+  s.className = "key";
+  const sw = (k==="blank")
+    ? `<span class="sw" style="background:transparent;border:2px dashed var(--blank-ink)"></span>`
+    : `<span class="sw" style="background:var(${k==="empty"?"--empty":G.v});${k==="empty"?"border:1px solid var(--rule)":""}"></span>`;
+  s.innerHTML = sw + G.label + ` <span style="color:var(--text-secondary)">(${tally[k]})</span>`;
+  legend.appendChild(s);
+});
+
+// generation counts
+const counts = document.getElementById("counts");
+perGen.forEach(p=>{
+  const d = document.createElement("div");
+  d.className = "cell";
+  const pct = Math.round(100*p.filled/p.of);
+  d.innerHTML = `<b>${p.filled}<span style="font-size:12px;color:var(--text-secondary)">/${p.of}</span></b>
+                 <span>Gen ${p.gen} &middot; ${pct}%</span>`;
+  counts.appendChild(d);
+});
+
+const totalFilled = perGen.reduce((a,p)=>a+p.filled,0);
+const totalOf = perGen.reduce((a,p)=>a+p.of,0);
+document.getElementById("note").textContent =
+  `${totalFilled} of ${totalOf} ancestral positions are filled across eight generations. `+
+  `Complete through four, half through five, and then it thins fast. The dashed wedge is the father of `+
+  `Margaret Jacoups's children, absent from five separate records made over 138 years.`;
+
+// table view (relief for the light-mode contrast warning)
+const tbody = document.querySelector("#tbl tbody");
+Object.keys(P).map(Number).sort((a,b)=>a-b).forEach(n=>{
+  const r = P[n];
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${Math.floor(Math.log2(n))+1}</td><td>${r[0]}</td><td>${r[1]||"\u2014"}</td>
+                  <td>${GRADE[r[2]].label}</td><td>${r[3]}</td>`;
+  tbody.appendChild(tr);
+});
+const tableBtn = document.getElementById("tableBtn"), tbl = document.getElementById("tbl");
+tableBtn.onclick = ()=>{ const open = tbl.hidden; tbl.hidden = !open;
+  tableBtn.setAttribute("aria-expanded", String(open));
+  tableBtn.textContent = open ? "Hide table" : "Table view"; };
+
+// theme toggle
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.onclick = ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur==="dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  themeBtn.textContent = next==="dark" ? "Light" : "Dark";
+};
+
+// zoom + pan
+let vb = {x:0,y:0,w:1200,h:1200};
+function apply(){ fan.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+fan.addEventListener("wheel", e=>{
+  e.preventDefault();
+  const r = fan.getBoundingClientRect();
+  const mx = vb.x + (e.clientX-r.left)/r.width*vb.w;
+  const my = vb.y + (e.clientY-r.top)/r.height*vb.h;
+  const k = e.deltaY > 0 ? 1.12 : 1/1.12;
+  const nw = Math.min(2400, Math.max(180, vb.w*k));
+  const s = nw/vb.w;
+  vb = {x: mx-(mx-vb.x)*s, y: my-(my-vb.y)*s, w:nw, h:vb.h*s};
+  apply(); hide();
+}, {passive:false});
+let drag=null;
+fan.addEventListener("pointerdown", e=>{ drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};
+  fan.classList.add("drag"); fan.setPointerCapture(e.pointerId); });
+fan.addEventListener("pointermove", e=>{ if(!drag) return;
+  const r = fan.getBoundingClientRect();
+  vb.x = drag.vx - (e.clientX-drag.x)/r.width*vb.w;
+  vb.y = drag.vy - (e.clientY-drag.y)/r.height*vb.h; apply(); });
+["pointerup","pointercancel"].forEach(ev=>fan.addEventListener(ev, e=>{
+  drag=null; fan.classList.remove("drag"); }));
+document.getElementById("resetBtn").onclick = ()=>{ vb={x:0,y:0,w:1200,h:1200}; apply(); };
+</script>
+</div>
+</body>
+</html>
