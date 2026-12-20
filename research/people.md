@@ -524,3 +524,82 @@ the sixth — the court series that would have held a bastardy proceeding — wa
 3. **NARA Atlanta**, 5780 Jonesboro Road, Morrow — the complete M-1104, rolls 1-348, including the Miscellaneous
    Testimony volumes. James left no transcript, but neighbours from the same community did, and they were asked
    the same questions about the same people.
+
+---
+
+## Update 2026-12-20 — Guion Miller's question, and a conclusion withdrawn
+
+### The document that reframes the file: Miller's letter of 14 January 1908
+Image 833 of jacket 9575 is not a form. It is a letter **from Guion Miller**, Special Commissioner of
+the Court of Claims, Ouray Building, Washington, to "James J. Jacoups, R.F.D. #1, Mountainboro, Ala."
+It asks, in a numbered run: the names of the grandparents on the mother's side, where they were born,
+where they resided in 1835 and 1851, whether they ever lived with the Eastern Cherokees, why he was
+never enrolled — and then:
+
+> "Was your mother a slave? If so, state whether she was a slave of Indians or white people."
+
+James's letter, received 24 January 1908, **answers those questions point by point, in order**, and the
+slavery sentence is the last answer on the list. Miller wrote "a slave of Indians or white people";
+James wrote "a Slave for the whites... a Slave for the Indians". **He is answering in the questioner's
+own vocabulary.** He did not volunteer it. [Confirmed: image read at full size]
+
+### The folder cover supplies the chain
+> "No. 9575 · Remarks: **Ex File** ... ancestors name not on roll. **Write for more information as to
+> grandparents etc.**" / "**Check — Slave** — see letter & affidavit." / "**Rejected**"
+
+So, every link now an image in `evidence/`:
+1. 30 Nov 1906 — affidavit sworn by William N. Roden and a second neighbour; filed 8 Jan 1907 by
+   **Bickford, Winans & Clagett, 11th St NW, Washington** (these claims were solicited and packaged in
+   bulk by DC contingency firms — a reason not to read James's phrasing as purely his own)
+2. examiner: ancestor not on the roll → two things to do, ask about the grandparents, check the slave question
+3. 14 Jan 1908 — Miller's letter asks precisely those two
+4. 24 Jan 1908 — James answers in order, in Miller's words
+5. jacket endorsed **Reject**: "Applicant's mother was a slave and applicant was born in slavery"
+
+**The office decided to ask the question before James wrote the words.** "Ex File" means it was disposed
+of on the papers: nobody went to Alabama.
+
+### CORRECTION — a conclusion this file carried is withdrawn
+This file previously said the rejection stood in **three independent documents** (jacket, folder cover,
+printed report) and that Margaret's enslavement was therefore "settled as far as the 1906-08 record can
+settle it". **The counting was the error.** Those are not three documents agreeing; they are **three
+stages of one administrative act by one office** — the clerk's decision, the note recording it, the
+report publishing it — and all three trace to **one sentence**, written in answer to a question the
+office had already resolved to ask.
+
+**The standing conclusion, and nothing stronger:**
+1. The Commission **asked**. [Confirmed]
+2. James **answered yes**, in their words, while applying for money. [Confirmed]
+3. The government **refused him on that ground**. [Confirmed]
+4. **Four enumerators across thirty years recorded Margaret as white.** [Confirmed: 1850, 1860, 1870,
+   1880 images]
+
+Steps 1-3 are one chain from one sentence. Step 4 is four independent observations. **The record
+contradicts itself and this project does not know.** The middle reading — bound servitude, "given to
+John B. Roden by her parents and left here with Mr Roden who raised her", which is what James's letter
+actually describes — fits both halves without calling any document a lie, and is **also not asserted**.
+The superseded wording is quoted above rather than quietly deleted.
+
+### Unresolved, and not to be guessed
+A handwritten mark at the head of Miller's letter, about sixty pixels wide on a 1950 x 2801 image,
+enlarged eight times without the letterforms resolving. It is either **"Col'd"** or **a clerk's
+initials** (the dictation reference at the foot reads "CHB/ALS"). The two readings mean entirely
+different things. **Neither may be repeated as fact.** Settling it needs a NARA-quality scan of M1104.
+
+### Jacket 9575 is now complete in evidence/
+Miller's letter of questions; James's reply in his own hand; the Roden affidavit, executed 30 Nov 1906
+(not merely filed in January, as this file had it); the jacket with the rejection; the folder cover.
+Plus a full transcription of the reply. **For the book: print the question and the answer side by
+side.** A reader shown only the answer draws a conclusion the record does not support.
+
+### Where the Cherokee files stand
+Worked to their end. The open ground is Margaret's parents, and the only testimony there is Roden's
+sworn Catawba grandfather and Creek grandmother — **neither of them Cherokee**, which is why these
+files were never going to answer it.
+
+### Next priority (agreed 2026-12-20)
+**The six people named in Abraham Chastain Jr's will of 24 Sep 1863** — Liccuda and her infant Wiley,
+Warren, Florence, Dick, Cuffy. Free in 1865, they would appear under their own surnames in the **1870
+Hall County, Georgia census**, most likely for the first time. Nobody has looked. *The spellings come
+from a 2001 transcription and must be checked against the original will images before they go into a
+search box or into print.*
