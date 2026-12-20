@@ -58,10 +58,12 @@ Find a Grave transcriptions and user-added tree links count as hints, not eviden
 - Siblings: Thelma Mae (Harris) 1903-1997, Venice (Korner) 1914-1987, Gordon James 1916-2004, Gnilmarg (McElwee) 1919-1994, **PVT John V. "Johnnie" 1923-1944** (WWII casualty), Bill Edgar 1926-2006 [Likely: Find a Grave + 1930 census]
 
 ## Generation 4 — great-grandparents
-### P8. "Rev." General Jacobs
+### P8. "Rev." General "Buck" Jacobs
 - Birth: 9 May 1904, Etowah Co. [Confirmed: AL WWII Draft Registration Card, registered 16 Feb 1942 at Boaz]
 - Death: 27 Jan 1989 [Likely: SSDI and NUMIDENT]
 - A minister [Likely: GenealogyBank record calls him "Rev General Jacobs"]
+- Known in the family as **"Buck"** [Family (John), 20 Dec 2026]. Worth searching under it:
+  newspapers, obituaries and Find A Grave often carry the name a man was actually called.
 - Married P9 Alma Bearden [Confirmed: named as her husband on five of their children's marriage records]
 - Children: Leon (P4), Wilmer, Margaret (Whitt), Martha (Mosley), Betty Louise (Smith), Jeanne Ruth (Cosper), Willma E [Likely]
 - 1940 Short Creek precinct 21; 1950 Duck Springs precinct 10, Etowah Co.

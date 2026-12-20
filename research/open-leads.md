@@ -49,3 +49,4 @@
 | 160 | P16 | James J. Jacobs 1939 death certificate, $15, Alabama Vital Records, Montgomery (form HS14) — the form has a father's-name slot | Postal order | OPEN — best single chance left |
 | 161 | P16 | Replies from Wayne Gaskin (sent), Johnny L. Williams, Charlotte Inez Webb Gaskin, aunt Joan (by phone) | Find A Grave / telephone | OPEN — awaiting |
 | 162 | P16 | NARA Atlanta, Morrow GA — M-1104 rolls 1-348, Miscellaneous Testimony volumes, by appointment | In person | OPEN |
+| 163 | P8 | Search General Jacobs as "Buck" Jacobs — newspapers, obituaries, Find A Grave often carry the name a man was actually called | GenealogyBank, Chronicling America, Find A Grave | Open, new 2026-12-20 |
