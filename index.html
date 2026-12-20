@@ -135,8 +135,8 @@ const P = {
 5:["Mildred Lorene Mashburn","1918\u20132019","confirmed","Died aged 101, the youngest of 13 children. Her obituary names her parents."],
 6:["Forney Crate Chastain","1906\u20131980","confirmed","Born in Jackson County, Alabama. Retired from Republic Steel after 25 years."],
 7:["Mertie Undine Quinn","1910\u20131999","confirmed","The 1964 marriage record names her parents. Sister of Pvt John V. Quinn, killed at the Bulge."],
-8:["General \u2018Buck\u2019 Jacobs","1904\u20131989","confirmed","A minister, called Buck in the family. Named as husband on five of his children's marriage records."],
-9:["Alma R. Bearden","","confirmed","Named on her children's marriage records. Her own parents are unknown."],
+8:["General \u2018Buck\u2019 Jacobs","1904\u20131989","confirmed","Former pastor of Whitesboro Baptist Church; died at Attalla. His memorial is titled \u201cGeneral (Buck) Jacobs\u201d, so the nickname is in the record as well as in family memory."],
+9:["Alma Arbaner Bearden","1904\u20131990","confirmed","Buried at Whitesboro. All 33 Etowah Bearden memorials born before 1885 were read and no candidate father appeared; her 1990 death certificate is inside the restriction."],
 10:["Ozias Almerene Mashburn","1866\u20131937","confirmed","Born in Tennessee, died at Boaz. Named as Noah's son on the 1880 census."],
 11:["Dolly Alice Baker","","confirmed","Named on her husband's death record. Her own parents are unknown."],
 12:["Tilton Perino Chastain","1877\u20131951","likely","Three agreeing sources place him as Forney's father, but no single record names both."],
@@ -147,12 +147,21 @@ const P = {
 17:["Mary Jane Upton","","confirmed","Married 1879 at Fort Payne. Named on their son's death record."],
 20:["Noah Mashburn","","confirmed","Married Rody Holden, 7 August 1848, Gilmer County, Georgia. Confederate service cards, 1862."],
 21:["Rody (Rhoda) Holden","","confirmed","Married Noah Mashburn in 1848, Gilmer County, Georgia."],
+22:["William Harrison Baker","1847\u20131939","confirmed","\u201cBilly\u201d. Buried at Smith's Chapel with the Mashburns, and named on his daughter's death record."],
+23:["Francis Louise Shores","1848\u20131941","confirmed","\u201cLou\u201d. Buried at Smith's Chapel, and named on her daughter's death record."],
 24:["Wm Henry Harrison Chastain","1840\u20131883","likely","Born at Gainesville, Hall County, Georgia. Of prime Civil War age; service not yet checked."],
 25:["Georgia Ann E. Tanner","1850\u20131932","likely","Her Alabama pension application names her father as killed in battle."],
 28:["John Quinn","","likely","Named only on his son's 1971 death index. A brick wall."],
 29:["Nancy McHugh","","likely","Named only on her son's 1971 death index. A brick wall."],
+30:["William Jesse Black","1854\u20131901","confirmed","Buried at Old Harmony, Rainbow City. Married Mattie Cook in Dade County, Georgia, in 1876; married Nannie Ferguson in 1897, which matches the 1900 census."],
+31:["Martha Ann Cook","1858\u20131895","confirmed","\u201cMattie\u201d. The 1971 death certificate called her Alice, apparently borrowing her daughter's middle name. Two independent sources give Martha Ann."],
+34:["Henry Uptain","1835\u20131920","likely","A DeKalb County family; buried at Smith's Chapel. His memorial carries an unsourced note of Cherokee tradition on his mother's side \u2014 a second Indian-descent claim in this family, logged as hypothesis only."],
+35:["Sarah Bolin Upton","1840\u20131921","likely","\u201cSallie\u201d. Buried at Smith's Chapel. The death index's \u201cBoulden\u201d is Bolin."],
 32:["no father ever named","","blank","The empty wedge. Five records across 138 years \u2014 Margaret's memorial, her daughter Polly's memorial, James's sworn 1906 application, Polly's 1872 marriage bond and John H.'s 1870 bond \u2014 all leave the father's name out. The one court series that would have held a bastardy proceeding was never filmed."],
 33:["Margaret Jacoups","1830\u20131899","confirmed","Raised by the Rodens. Buried at Liberty, Rodentown; her stone matches the date sworn in 1906 to the day. A federal commission refused her son's claim on the ground that she had been a slave."],
+44:["Bartholomew Baker","","hypothesis","A hint carried down from his son's memorial; no record yet names both generations."],
+45:["Eliza White","","hypothesis","A hint carried down from her son's memorial; no record yet names both generations."],
+46:["Elijah Vance Shores","","hypothesis","A hint carried down from his daughter's memorial; no record yet names both generations."],
 48:["Wm Cunningham Chastain Sr","1820\u20131900","hypothesis","From a shared tree only. Recorded as a Civil War soldier and a slave owner; both unsourced."],
 49:["Nancy Mayfield","1819\u20131883","hypothesis","Married 1840, Hall County, Georgia. Shared tree only."],
 50:["John T. Tanner","d. 1862\u201365","likely","\u2018Killed in battle\u2019 on his widow's sworn pension form. The national index holds no matching man; his regiment is unknown."],
@@ -389,9 +398,12 @@ perGen.forEach(p=>{
 
 const totalFilled = perGen.reduce((a,p)=>a+p.filled,0);
 const totalOf = perGen.reduce((a,p)=>a+p.of,0);
+const complete = perGen.filter(p=>p.filled===p.of).length;
+const rest = perGen.filter(p=>p.gen>complete)
+  .map(p=>`${Math.round(100*p.filled/p.of)}%`).join(", ");
 document.getElementById("note").textContent =
   `${totalFilled} of ${totalOf} ancestral positions are filled across eight generations. `+
-  `Complete through four, half through five, and then it thins fast. The dashed wedge is the father of `+
+  `Complete through ${complete}, then ${rest}. The dashed wedge is the father of `+
   `Margaret Jacoups's children, absent from five separate records made over 138 years.`;
 
 // table view (relief for the light-mode contrast warning)
