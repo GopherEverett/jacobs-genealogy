@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jacobs and Chastain Families — A Book of Record</title>
+<style>
+:root{
+  --paper:#f4ecd8; --paper-2:#efe5cc; --ink:#2b2218; --ink-soft:#6b5a45;
+  --rule:#c9b894; --accent:#7a3b2e; --gold:#c9a227;
+  --confirmed:#257de0; --likely:#f47230; --hypothesis:#00b894;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#241a12;color:var(--ink);
+  font:17px/1.68 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+
+/* ---------- cover ---------- */
+#cover{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 35%,#5b3a24 0%,#2e1c11 60%,#160d08 100%);
+  transition:opacity .9s ease,visibility .9s}
+#cover.gone{opacity:0;visibility:hidden}
+.book3d{width:min(78vw,420px);aspect-ratio:3/4;border-radius:5px 12px 12px 5px;
+  background:
+    repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px),
+    linear-gradient(145deg,#6b3b22 0%,#5a2f1b 42%,#71422a 72%,#4a2614 100%);
+  box-shadow:0 36px 70px rgba(0,0,0,.65), inset 0 0 0 2px rgba(0,0,0,.35),
+    inset 0 0 70px rgba(0,0,0,.45), -12px 0 0 -4px #3a2010;
+  position:relative;cursor:pointer;transform:perspective(1600px) rotateY(-11deg);
+  transition:transform .8s cubic-bezier(.2,.7,.3,1),box-shadow .8s}
+.book3d:hover{transform:perspective(1600px) rotateY(-4deg) translateY(-6px)}
+.book3d.opening{transform:perspective(1600px) rotateY(-96deg) translateX(-14%)}
+.plate{position:absolute;inset:34px 30px;border:2px solid rgba(201,162,39,.55);
+  border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:22px;gap:14px}
+.plate:before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,39,.3);border-radius:2px}
+.plate h1{font-size:clamp(20px,4.6vw,30px);line-height:1.22;margin:0;color:#e8c766;
+  letter-spacing:.06em;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.plate .rule{width:54%;height:1px;background:rgba(201,162,39,.55)}
+.plate p{margin:0;color:#d8bd86;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.plate .sprig{color:rgba(201,162,39,.75);font-size:21px;letter-spacing:.3em}
+.opencue{position:absolute;bottom:-38px;left:0;right:0;text-align:center;color:#caa770;
+  font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ---------- book body ---------- */
+#bookwrap{max-width:860px;margin:0 auto;padding:0 0 90px;
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(160,120,60,.13),transparent 55%),
+    radial-gradient(ellipse at 84% 72%,rgba(120,80,40,.12),transparent 50%),
+    linear-gradient(var(--paper),var(--paper));
+  box-shadow:0 0 60px rgba(0,0,0,.6)}
+.leaf{padding:54px clamp(20px,6vw,70px) 10px;position:relative}
+.leaf+.leaf{border-top:1px solid rgba(201,184,148,.6)}
+.folio{position:absolute;top:18px;right:clamp(20px,6vw,70px);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:#a8906a}
+
+h2{font-size:clamp(23px,4.4vw,31px);line-height:1.2;margin:.2em 0 .1em;font-weight:600;letter-spacing:.01em}
+h3{font-size:19px;margin:1.9em 0 .4em;font-weight:600}
+h4{font-size:15.5px;margin:1.5em 0 .3em;font-weight:600;letter-spacing:.02em}
+.chapno{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 .5em}
+.deck{color:var(--ink-soft);font-style:italic;margin:.5em 0 1.9em;font-size:17px;max-width:46em}
+p{margin:0 0 1.05em;max-width:40em;hyphens:auto}
+.lead:first-letter{float:left;font-size:3.45em;line-height:.84;padding:.05em .09em 0 0;color:var(--accent);font-weight:600}
+a{color:#6a3a2c}
+em{font-style:italic}
+blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid var(--rule);
+  color:#4a3a28;font-style:italic;max-width:40em}
+blockquote p{margin:0 0 .5em}
+hr.orn{border:0;text-align:center;margin:2.4em 0}
+hr.orn:after{content:"❦";color:var(--rule);font-size:19px}
+
+/* grade pills */
+.g{display:inline-block;font-size:10.5px;font-style:normal;letter-spacing:.11em;text-transform:uppercase;
+  padding:1px 7px;border-radius:9px;vertical-align:.14em;white-space:nowrap;font-weight:600;color:#fff}
+.g.c{background:var(--confirmed)} .g.l{background:var(--likely)} .g.h{background:var(--hypothesis)}
+.g.u{background:#8a7a63}
+
+/* figures / slots */
+figure{margin:1.8em 0;max-width:42em}
+.slot{border:1px dashed var(--rule);border-radius:4px;background:rgba(255,255,255,.3);
+  padding:30px 22px;text-align:center;color:#8d7a5c;font-size:13px;letter-spacing:.08em}
+.slot b{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a8906a;margin-bottom:6px}
+figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:.6em;line-height:1.5}
+
+/* facing columns */
+.facing{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2em 0;border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;background:rgba(255,255,255,.26)}
+.facing>div{padding:20px 22px}
+.facing>div+div{border-left:1px solid var(--rule)}
+.facing h5{margin:0 0 .7em;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.facing p{font-size:15.5px;max-width:none}
+.facing .src{font-size:12.5px;color:var(--ink-soft);font-style:italic;margin:0}
+@media(max-width:640px){.facing{grid-template-columns:1fr}.facing>div+div{border-left:0;border-top:1px solid var(--rule)}}
+
+/* tables */
+table.bk{width:100%;border-collapse:collapse;font-size:14.5px;margin:1.6em 0}
+table.bk th,table.bk td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(201,184,148,.75);vertical-align:top}
+table.bk th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+table.bk tr:last-child td{border-bottom:0}
+
+/* contents */
+.toc{list-style:none;padding:0;margin:1.4em 0 0;max-width:40em}
+.toc li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted rgba(201,184,148,.9)}
+.toc a{text-decoration:none;font-size:17px}
+.toc .n{font-size:12px;letter-spacing:.16em;color:var(--accent);min-width:2.4em}
+.toc .d{flex:1;border-bottom:1px dotted transparent}
+
+/* pedigree */
+.ped{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1.8em 0;align-items:stretch}
+.ped .col{display:flex;flex-direction:column;justify-content:space-around;gap:6px}
+.ped .pc{border-left:2px solid var(--rule);padding:4px 8px;background:rgba(255,255,255,.26);
+  border-radius:0 3px 3px 0}
+.ped .pc b{display:block;font-weight:600;font-size:13.5px;line-height:1.25}
+.ped .pc span{font-size:11.5px;color:var(--ink-soft)}
+.ped .gen{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a8906a;margin-bottom:4px;text-align:center}
+@media(max-width:620px){.ped{grid-template-columns:repeat(2,1fr)}}
+
+/* nav */
+#topnav{position:sticky;top:0;z-index:40;background:rgba(244,236,216,.95);
+  border-bottom:1px solid var(--rule);backdrop-filter:blur(5px);display:flex;gap:4px;
+  padding:7px clamp(10px,4vw,22px);overflow-x:auto;font-size:12.5px;letter-spacing:.04em}
+#topnav a{color:var(--ink-soft);text-decoration:none;padding:4px 9px;border-radius:12px;white-space:nowrap}
+#topnav a:hover{background:rgba(201,184,148,.45);color:var(--ink)}
+#topnav a.here{background:var(--accent);color:#f6efdd}
+
+.note{font-size:14px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:1em;margin-top:2.4em;max-width:42em}
+.endmark{text-align:center;color:var(--rule);letter-spacing:.5em;margin:2.6em 0 .6em}
+ul.plain{max-width:40em}
+ul.plain li{margin-bottom:.5em}
+@media print{
+  body{background:#fff}#cover,#topnav{display:none}#bookwrap{box-shadow:none;max-width:none}
+  .leaf{page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="book3d" id="book3d" role="button" tabindex="0" aria-label="Open the book">
+    <div class="plate">
+      <p>A Book of Record</p>
+      <div class="rule"></div>
+      <h1>The Jacobs<br>&amp; Chastain<br>Families</h1>
+      <div class="rule"></div>
+      <div class="sprig">❦</div>
+      <p>Etowah County, Alabama</p>
+    </div>
+    <div class="opencue">Click to open</div>
+  </div>
+</div>
+
+<nav id="topnav" hidden>
+  <a href="#front">Title</a>
+  <a href="#contents">Contents</a>
+  <a href="#pedigree">Pedigree</a>
+  <a href="#fanchart">Fan chart</a>
+  <a href="#fathers">Father's side</a>
+  <a href="#mothers">Mother's side</a>
+  <a href="#places">Places</a>
+  <a href="#wars">Wars</a>
+  <a href="#margaret">Margaret</a>
+  <a href="#erased">The erased</a>
+  <a href="#mysteries">Mysteries</a>
+  <a href="#index">Index</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main id="bookwrap">
+
+<section class="leaf" id="front">
+  <p class="chapno">Compiled December 2026</p>
+  <h2>The Jacobs and Chastain Families</h2>
+  <p class="deck">Eight generations behind John Andrew Jacobs, of Etowah County, Alabama — what the
+  records say, what they refuse to say, and how we can tell the difference.</p>
+
+  <p class="lead">This is not a tree. A tree implies that the shape is known and only the leaves are
+  missing. What follows is a book of record: a set of people whom documents can be shown to name,
+  arranged by how firmly each one is held in place, with the gaps left visible because the gaps are
+  the most honest part of the thing.</p>
+
+  <p>Every statement in this book carries a grade. <span class="g c">Confirmed</span> means a record
+  exists naming it and we have looked at the record or its index.
+  <span class="g l">Likely</span> means strong indirect evidence, or several independent sources that
+  agree. <span class="g h">Hypothesis</span> means a guess worth testing and nothing more. A
+  parent-and-child link is only Confirmed when a single record names both generations at once.
+  Other people's online family trees were used as hints about where to look, and never as evidence.</p>
+
+  <p>That discipline cost this project several attractive stories. It also produced the chapter on
+  Margaret Jacoups, which is the reason the book exists at all.</p>
+
+  <p>One habit is worth passing on to anyone who picks this up later: <strong>this family wrote its
+  own name two ways.</strong> Jacobs and Jacoups appear in roughly equal measure, generation after
+  generation, and every search made under one spelling alone missed half the record. Margaret's grave
+  was found only after we started searching both.</p>
+
+  <hr class="orn">
+  <p style="font-size:14.5px;color:var(--ink-soft)">Research by Claude, at John Jacobs's direction,
+  18–20 December 2026. Sources are listed at the end, and the working files — the full tree, the open
+  leads, and the log of every dead end so nobody repeats them — live alongside this book.</p>
+</section>
+
+<section class="leaf" id="contents">
+  <span class="folio">Contents</span>
+  <p class="chapno">Contents</p>
+  <h2>What is in this book</h2>
+  <ul class="toc">
+    <li><span class="n">I</span><a href="#pedigree">A pedigree, four generations</a><span class="d"></span></li>
+    <li><span class="n">II</span><a href="#fanchart">The fan chart, and why it is mostly empty</a><span class="d"></span></li>
+    <li><span class="n">III</span><a href="#fathers">The father's side</a><span class="d"></span></li>
+    <li><span class="n">IV</span><a href="#mothers">The mother's side</a><span class="d"></span></li>
+    <li><span class="n">V</span><a href="#places">The country they lived in</a><span class="d"></span></li>
+    <li><span class="n">VI</span><a href="#wars">Three wars, and one soldier who cannot be found</a><span class="d"></span></li>
+    <li><span class="n">VII</span><a href="#margaret">Margaret Jacoups, and a question asked in Washington</a><span class="d"></span></li>
+    <li><span class="n">VIII</span><a href="#erased">The people the records were built to lose</a><span class="d"></span></li>
+    <li><span class="n">IX</span><a href="#mysteries">What is still unknown</a><span class="d"></span></li>
+    <li><span class="n">X</span><a href="#index">Index of ancestors</a><span class="d"></span></li>
+    <li><span class="n">XI</span><a href="#sources">Sources</a><span class="d"></span></li>
+  </ul>
+</section>
+
+<section class="leaf" id="pedigree">
+  <span class="folio">Chapter I</span>
+  <p class="chapno">Chapter I</p>
+  <h2>A pedigree, four generations</h2>
+  <p class="deck">The conventional view: who descends from whom, as far as the records carry it
+  without argument.</p>
+
+  <div class="ped">
+<div><p class="gen">John</p><div class="col"><div class="pc"><b>John Andrew Jacobs</b></div></div></div>
+<div><p class="gen">Parents</p><div class="col"><div class="pc"><b>John Barry Jacobs</b><span>b. 1942</span></div><div class="pc"><b>Peggy Judine Chastain</b><span>b. 1939</span></div></div></div>
+<div><p class="gen">Grandparents</p><div class="col"><div class="pc"><b>Curtis Leon Jacobs</b><span>1923–2014</span></div><div class="pc"><b>Mildred Lorene Mashburn</b><span>1918–2019</span></div><div class="pc"><b>Forney Crate “Red” Chastain</b><span>1906–1980</span></div><div class="pc"><b>Mertie Undine Quinn</b><span>1910–1999</span></div></div></div>
+<div><p class="gen">Great-grandparents</p><div class="col"><div class="pc"><b>General “Buck” Jacobs</b><span>1904–1989</span></div><div class="pc"><b>Alma Arbaner Bearden</b><span>1904–1990</span></div><div class="pc"><b>Ozias A. Mashburn</b><span>c.1866–1937</span></div><div class="pc"><b>Dolly Alice Baker</b></div><div class="pc"><b>Tilton Perino Chastain</b><span>1877–1951</span></div><div class="pc"><b>Louise Delania Johnson</b><span>1880–1958</span></div><div class="pc"><b>Henry Edgar Quinn</b><span>1878–1971</span></div><div class="pc"><b>Sara Alice Black</b><span>1883–1971</span></div></div></div>
+</div>
+
+  <p>Two marriages anchor the whole structure, and both are on paper.
+  <strong>John Barry Jacobs married Peggy Judine Chastain on 6 June 1964 at Fort Payne, in DeKalb
+  County</strong> <span class="g c">Confirmed</span> — the record names all four of their parents,
+  which is what joins the Jacobs half of this book to the Chastain half. Family memory places the
+  wedding at Gadsden; the record says Fort Payne, and the record is kept here.</p>
+
+  <p>A generation earlier, <strong>Curtis Leon Jacobs married Mildred Lorene Mashburn on 15 March
+  1941, also at Fort Payne</strong> <span class="g l">Likely</span>, and that record likewise names
+  both sets of parents. Fort Payne turns out to be a habit rather than a coincidence, and the
+  chapter on places takes it up.</p>
+</section>
+
+<section class="leaf" id="fanchart">
+  <span class="folio">Chapter II</span>
+  <p class="chapno">Chapter II</p>
+  <h2>The fan chart, and why it is mostly empty</h2>
+  <p class="deck">Two hundred and fifty-five ancestral positions over eight generations. Forty-seven
+  of them have names. The colour is not the branch — it is how well each one is proved.</p>
+
+  <p class="lead">A fan chart is usually decoration. This one is a working document, because it is
+  coloured by evidence rather than by family. Blue is Confirmed, orange is Likely, green is
+  Hypothesis, and the pale grey is everything not yet reached. Drag to move it, scroll or pinch to
+  zoom, hover or tap any wedge to see what the claim rests on.</p>
+
+  <div class="fanwrap" style="margin:2em -12px">
+<style>
+
+  :root { color-scheme: light dark; }
+  .viz-root{
+    color-scheme: light;
+    --surface-1:#ffffff;
+    --surface-2:#f6f4f0;
+    --text-primary:#191919;
+    --text-secondary:#666666;
+    --rule:#dcd7cf;
+    --g-confirmed:#257de0;
+    --g-likely:#f47230;
+    --g-hypothesis:#00b894;
+    --g-blank:#ffffff;
+    --blank-ink:#b03a3a;
+    --empty:#efece7;
+    --empty-ink:#b8b2a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])) .viz-root{
+      color-scheme: dark;
+      --surface-1:#191919;
+      --surface-2:#211f1d;
+      --text-primary:#efefef;
+      --text-secondary:#9c9c9c;
+      --rule:#3a3733;
+      --g-confirmed:#338ced;
+      --g-likely:#e76624;
+      --g-hypothesis:#00a888;
+      --g-blank:#191919;
+      --blank-ink:#eb6263;
+      --empty:#242220;
+      --empty-ink:#5d5952;
+    }
+  }
+  :root[data-theme="dark"] .viz-root{
+    color-scheme: dark;
+    --surface-1:#191919; --surface-2:#211f1d; --text-primary:#efefef;
+    --text-secondary:#9c9c9c; --rule:#3a3733;
+    --g-confirmed:#338ced; --g-likely:#e76624; --g-hypothesis:#00a888;
+    --g-blank:#191919; --blank-ink:#eb6263; --empty:#242220; --empty-ink:#5d5952;
+  }
+  .viz-root *{box-sizing:border-box}
+  .viz-root{background:var(--surface-2);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
+  .viz-root header{max-width:900px;margin:0 auto 18px}
+  .viz-root h1{font-size:25px;margin:0 0 4px;font-weight:600;letter-spacing:.2px}
+  .viz-root .sub{color:var(--text-secondary);font-size:14px;margin:0}
+  .viz-root .bar{max-width:900px;margin:18px auto 10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+  .viz-root .legend{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px}
+  .viz-root .key{display:inline-flex;align-items:center;gap:7px;color:var(--text-primary)}
+  .viz-root .sw{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}
+  .viz-root .controls{margin-left:auto;display:flex;gap:8px}
+  .viz-root button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--rule);
+    background:var(--surface-1);color:var(--text-primary);border-radius:7px;cursor:pointer}
+  .viz-root button:hover{border-color:var(--text-secondary)}
+  .viz-root .stage{max-width:900px;margin:0 auto;background:var(--surface-1);border:1px solid var(--rule);
+    border-radius:12px;position:relative;overflow:hidden}
+  .viz-root svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  .viz-root svg.drag{cursor:grabbing}
+  .viz-root .wedge{stroke:var(--surface-1);stroke-width:2;transition:opacity .12s}
+  .viz-root .wedge.hit{opacity:.78}
+  .viz-root .lbl{font-size:12.5px;fill:var(--text-primary);pointer-events:none;font-weight:500}
+  .viz-root .lbl.on-fill{fill:#ffffff}
+  .viz-root .lbl.spill{fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);
+    stroke-width:3.2px;stroke-linejoin:round}
+  .viz-root .dt{font-size:10.5px;fill:var(--text-secondary);pointer-events:none}
+  .viz-root .dt.on-fill{fill:rgba(255,255,255,.88)}
+  .viz-root .tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;max-width:330px;
+    background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:10px 12px;
+    box-shadow:0 6px 22px rgba(0,0,0,.16);font-size:13px;line-height:1.45;z-index:5}
+  .viz-root .tip h4{margin:0 0 2px;font-size:14px}
+  .viz-root .tip .meta{color:var(--text-secondary);font-size:12px;margin:0 0 6px}
+  .viz-root .tip p{margin:0;color:var(--text-primary)}
+  .viz-root .tip .grade{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.7px;color:var(--text-secondary)}
+  .viz-root .counts{max-width:900px;margin:16px auto 0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+  .viz-root .cell{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:9px 10px}
+  .viz-root .cell b{display:block;font-size:19px;font-weight:600;line-height:1.1}
+  .viz-root .cell span{font-size:11.5px;color:var(--text-secondary)}
+  .viz-root .note{max-width:900px;margin:20px auto 0;color:var(--text-secondary);font-size:13.5px}
+  .viz-root table{max-width:900px;margin:18px auto 0;width:100%;border-collapse:collapse;font-size:13px;
+    background:var(--surface-1);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  .viz-root th,.viz-root td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+  .viz-root th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-secondary);font-weight:600}
+  .viz-root tr:last-child td{border-bottom:0}
+  .viz-root [hidden]{display:none !important}
+.viz-root{padding:16px 10px 26px!important;min-height:0!important;border-radius:10px}
+</style>
+<div class="viz-root">
+
+
+
+<div class="bar">
+  <div class="legend" id="legend"></div>
+  <div class="controls">
+    <button id="tableBtn" aria-expanded="false">Table view</button>
+    <button id="themeBtn">Dark</button>
+    <button id="resetBtn">Reset zoom</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <svg id="fan" viewBox="0 0 1200 1200" role="img"
+       aria-label="Fan chart of eight generations of ancestors, coloured by evidence grade"></svg>
+  <div class="tip" id="tip" role="status"></div>
+</div>
+
+<div class="counts" id="counts"></div>
+
+<p class="note" id="note"></p>
+
+<table id="tbl" hidden>
+  <thead><tr><th>Gen</th><th>Ancestor</th><th>Dates</th><th>Evidence</th><th>Note</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const P = {
+1:["John Andrew Jacobs","","confirmed","Home person."],
+2:["John Barry Jacobs","b. 1942","confirmed","Named with both parents on the 1964 marriage record."],
+3:["Peggy Judine Chastain","b. 1939","confirmed","Named with both parents on the 1964 marriage record."],
+4:["Curtis Leon Jacobs","1923\u20132014","confirmed","Born at Boaz, Alabama. WWII draft card; the 1941 marriage index names his parents."],
+5:["Mildred Lorene Mashburn","1918\u20132019","confirmed","Died aged 101, the youngest of 13 children. Her obituary names her parents."],
+6:["Forney Crate Chastain","1906\u20131980","confirmed","Born in Jackson County, Alabama. Retired from Republic Steel after 25 years."],
+7:["Mertie Undine Quinn","1910\u20131999","confirmed","The 1964 marriage record names her parents. Sister of Pvt John V. Quinn, killed at the Bulge."],
+8:["General \u2018Buck\u2019 Jacobs","1904\u20131989","confirmed","Former pastor of Whitesboro Baptist Church; died at Attalla. His memorial is titled \u201cGeneral (Buck) Jacobs\u201d, so the nickname is in the record as well as in family memory."],
+9:["Alma Arbaner Bearden","1904\u20131990","confirmed","One of ten. Her mother died when she was six and three brothers died young. The 1920 census lists her at sixteen as \u201cWidowed\u201d, back in her father\u2019s house \u2014 possibly an enumerator\u2019s slip, possibly an episode of her life nobody has recorded."],
+10:["Ozias Almerene Mashburn","1866\u20131937","confirmed","Born in Tennessee, died at Boaz. Named as Noah's son on the 1880 census."],
+11:["Dolly Alice Baker","","confirmed","Named on her husband's death record. Her own parents are unknown."],
+12:["Tilton Perino Chastain","1877\u20131951","likely","Three agreeing sources place him as Forney's father, but no single record names both."],
+13:["Louise Delania Johnson","1880\u20131958","likely","Married 1898 in Jackson County, Alabama."],
+14:["Henry Edgar Quinn","1878\u20131971","confirmed","On his 1900 census page the parents' birthplace columns are blank while everyone else's are filled."],
+15:["Sara Alice Black","1883\u20131971","confirmed","The 1900 Gum Springs census has her at 17, newly married, living in her father William Black's house with her husband Edgar and her sister Mary. Her own death certificate named her mother \u201cAlice Cook\u201d and her sister's said \u201cUnknown\u201d \u2014 neither informant could name the woman who bore them."],
+16:["James J. \u2018Can\u2019 Jacobs","1854\u20131939","confirmed","Filed Eastern Cherokee application No. 9575. Born 18 March 1854 at Rodentown."],
+17:["Mary Jane Upton","b. ~1860","confirmed","Aged 10 in Henry Upton's household on the 1870 DeKalb census, so born about 1860. Find A Grave's \u201c12 June 1869\u201d is wrong \u2014 a girl born in 1869 could not marry in January 1879."],
+18:["George Henry Bearden","1866\u20131926","confirmed","Married Mary Frances Glenn in Etowah County in 1886; the 1910 and 1920 censuses name Alma as his daughter. He died at Rodentown and is buried in Liberty United Baptist \u2014 Margaret Jacoups\u2019s cemetery. The \u201cMary F\u201d living with Alma in 1920 is a stepmother, n\u00e9e Gaskin, not her mother."],
+19:["Mary Frances Glenn","1871\u20131910","confirmed","Alma\u2019s Social Security application gives her mother\u2019s maiden name as Glenn. She died when Alma was six."],
+20:["Noah Mashburn","","confirmed","Married Rody Holden, 7 August 1848, Gilmer County, Georgia. Confederate service cards, 1862."],
+21:["Rody (Rhoda) Holden","","confirmed","Married Noah Mashburn in 1848, Gilmer County, Georgia."],
+22:["William Harrison Baker","1847\u20131939","confirmed","\u201cBilly\u201d. Buried at Smith's Chapel with the Mashburns, and named on his daughter's death record."],
+23:["Francis Louise Shores","1848\u20131941","confirmed","\u201cLou\u201d. Buried at Smith's Chapel, and named on her daughter's death record."],
+24:["Wm Henry Harrison Chastain","1840\u20131883","likely","Born at Gainesville, Hall County, Georgia. Named as a grandson in Abraham Chastain\u2019s 1863 will, which fixes him in the family though not which son fathered him. Both earlier Civil War candidates have been ruled out; a Georgia widow\u2019s pension by Georgia Ann, who lived to 1932, would settle it."],
+25:["Georgia Ann E. Tanner","1850\u20131932","likely","Her Alabama pension application names her father as killed in battle."],
+28:["John Quinn","","confirmed","Named with his son Henry Edgar on the 1971 Alabama death record, which also gives the spouse \u2014 one record, both generations, and the right man beyond argument."],
+29:["Nancy McCugh","","confirmed","The record spells it McCugh; this project had carried McHugh as a guess."],
+30:["William Jesse Black","1854\u20131901","confirmed","Buried at Old Harmony, Rainbow City. Married Mattie Cook in Dade County, Georgia, in 1876; married Nannie Ferguson in 1897, which matches the 1900 census."],
+31:["Martha Ann Cook","1858\u20131895","confirmed","\u201cMattie\u201d. The 1971 death certificate called her Alice, apparently borrowing her daughter's middle name. Two independent sources give Martha Ann."],
+34:["Henry Uptain","1835\u20131920","likely","A DeKalb County family; buried at Smith's Chapel; in Short Creek precinct in 1900 and 1910, alongside the Jacobses. A shared tree gives his parents as Addison Lunsford and Rachel Upton, i.e. he carried his mother's surname, which the 1850 and 1860 censuses could check. The memorial's note tying that to \u201cCherokee tradition\u201d is unsourced and is a separate question."],
+35:["Sarah Bolin Upton","1840\u20131921","likely","\u201cSallie\u201d. Buried at Smith's Chapel. The death index's \u201cBoulden\u201d is Bolin."],
+32:["no father ever named","","blank","The empty wedge. Five records across 138 years \u2014 Margaret's memorial, her daughter Polly's memorial, James's sworn 1906 application, Polly's 1872 marriage bond and John H.'s 1870 bond \u2014 all leave the father's name out. The one court series that would have held a bastardy proceeding was never filmed."],
+33:["Margaret Jacoups","1830\u20131899","confirmed","Her son wrote in 1908 that she was given as a child to John B. Roden, a white man, who raised her; John B. Roden heads household 288 on the same 1850 census page where Margaret, aged 25, is a dependent in household 289. The record contradicts itself and we do not know. The Commission asked him outright, in a letter of 14 Jan 1908, whether his mother had been a slave of Indians or of white people; James answered yes, in their own words, while applying for money; the government refused him on that ground; and four enumerators across thirty years recorded her as white. The first three are one chain from one sentence; the fourth is four independent observations. Her grave at Rodentown is an uninscribed fieldstone with a modern plaque at its foot."],
+36:["James Marion Bearden","1831\u20131912","confirmed","Named with his son George Henry on the 1880 census \u2014 one record, both generations."],
+37:["Barbara Caroline Sauls","1834\u20131890","confirmed","Named with her son George Henry on the 1880 census."],
+44:["Bartholomew Baker","","hypothesis","A hint carried down from his son's memorial; no record yet names both generations."],
+45:["Eliza White","","hypothesis","A hint carried down from her son's memorial; no record yet names both generations."],
+46:["Elijah Vance Shores","","hypothesis","A hint carried down from his daughter's memorial; no record yet names both generations."],
+48:["Wm Cunningham Chastain Sr","1820\u20131900","confirmed","Named as a son in his father Abraham\u2019s 1863 will \u2014 one record naming both generations, which is what moved this line off a shared tree. A national sweep of the 1850 and 1860 slave schedules finds no Chastain of his name in either, so the tree\u2019s claim that he owned slaves is unsupported \u2014 the documented slaveholder is his father. His Civil War service is still unsourced."],
+49:["Nancy Mayfield","1819\u20131883","hypothesis","Married 1840, Hall County, Georgia. Shared tree only."],
+50:["John T. Tanner","d. 1862\u201365","likely","\u2018Killed in battle\u2019 on his widow's sworn pension form. The national index holds no matching man; his regiment is unknown."],
+51:["Sarah A. Tanner","","confirmed","Heads her own household in the 1880 Jackson County census, next door to the Chastains."],
+66:["John Jacoups","","hypothesis","Named once, by his grandson, in a letter of January 1908. Said to have lived among the Cherokees from 1835 and gone west in 1854."],
+67:["\u2014 unnamed \u2014","","hypothesis","\u2018I do not know my Grand Mother's name.\u2019 Two neighbours swore in 1906 to what had always been said of her. No record can test it."],
+96:["Abraham Chastain Jr","1793\u20131863","confirmed","War of 1812 veteran; sheriff in Georgia, 1832. His 1863 Hall County will names his son William C. and his grandson William H. H., and names the six people he held in slavery: Liccuda, Wiley, Warren, Florence, Dick and Cuffy. The 1860 slave schedule for Hall County counts four in his household \u2014 a woman of 30, a man of 21 and boys of 10 and 6."],
+97:["Martha Swafford","1800\u20131850","hypothesis","Married 1815. Shared tree only."],
+192:["Abraham Chastain Sr","1750\u20131821","hypothesis","Said to be born at Manakin, Goochland County, Virginia \u2014 the Huguenot settlement. His 1823 estate settlement is a real record; the Manakin link is not. The 1886 Manakin records name many Chastains, but no Abraham."],
+193:["Mary C. Robertson","1753\u20131796","hypothesis","Thirteen children. Shared tree only."]
+};
+
+const GRADE = {
+  confirmed:{label:"Confirmed", v:"--g-confirmed", desc:"a record naming it exists and we have seen it"},
+  likely:{label:"Likely", v:"--g-likely", desc:"strong indirect evidence, or several agreeing sources"},
+  hypothesis:{label:"Hypothesis", v:"--g-hypothesis", desc:"a guess worth testing \u2014 usually a shared tree"},
+  blank:{label:"Never named", v:"--blank-ink", desc:"searched for, and absent from every record"},
+  empty:{label:"Not yet reached", v:"--empty-ink", desc:"no research has got this far"}
+};
+
+const RINGS = 8;
+const R = [0, 58, 112, 166, 226, 290, 358, 430, 506];
+const CX = 600, CY = 600;
+const TAU = Math.PI*2;
+
+const svgNS = "http://www.w3.org/2000/svg";
+const fan = document.getElementById("fan");
+const g = document.createElementNS(svgNS,"g");
+fan.appendChild(g);
+const gW = document.createElementNS(svgNS,"g");   // wedges, painted first
+const gL = document.createElementNS(svgNS,"g");   // labels, always on top
+gL.setAttribute("pointer-events","none");
+g.appendChild(gW); g.appendChild(gL);
+
+function pol(a, r){ return [CX + r*Math.cos(a), CY + r*Math.sin(a)]; }
+
+function wedgePath(a0,a1,r0,r1){
+  if(r0===0){
+    const [x0,y0]=pol(a0,r1), [x1,y1]=pol(a1,r1);
+    const big = (a1-a0)>Math.PI?1:0;
+    return `M ${CX} ${CY} L ${x0} ${y0} A ${r1} ${r1} 0 ${big} 1 ${x1} ${y1} Z`;
+  }
+  const [x0,y0]=pol(a0,r0), [x1,y1]=pol(a1,r0);
+  const [x2,y2]=pol(a1,r1), [x3,y3]=pol(a0,r1);
+  const big = (a1-a0)>Math.PI?1:0;
+  return `M ${x0} ${y0} L ${x3} ${y3} A ${r1} ${r1} 0 ${big} 1 ${x2} ${y2} L ${x1} ${y1} A ${r0} ${r0} 0 ${big} 0 ${x0} ${y0} Z`;
+}
+
+function deg(a){ return a*180/Math.PI; }
+
+function fit(txt, max){
+  // width estimate for the serif stack at 12.5px
+  const per = 5.7, w = t => t.length*per;
+  if (w(txt) <= max) return txt;
+  let parts = txt.split(/\s+/).filter(Boolean);
+  if (/^(Sr|Jr|II|III)\.?$/.test(parts[parts.length-1])) parts = parts.slice(0,-1); // "Chastain Sr" -> "Chastain"
+  if (parts.length > 1){
+    const last = parts[parts.length-1];
+    const initial = parts[0][0] + ". " + last;       // O. Mashburn
+    if (w(initial) <= max) return initial;
+    if (w(last) <= max) return last;                 // Mashburn
+    txt = last;
+  }
+  const n = Math.max(3, Math.floor(max/per) - 1);
+  return txt.slice(0, n).trim() + "\u2026";
+}
+
+const tip = document.getElementById("tip");
+const stage = document.getElementById("stage");
+
+function show(evt, n){
+  const rec = P[n];
+  const gr = rec ? rec[2] : "empty";
+  const G = GRADE[gr];
+  const name = rec ? rec[0] : "\u2014";
+  const dates = rec ? rec[1] : "";
+  const note = rec ? rec[3] : "Nobody has been identified in this position. It is not a dead end, only unworked.";
+  const gen = Math.floor(Math.log2(n)) + 1;
+  tip.innerHTML = `<h4>${name}</h4>
+    <p class="meta">Generation ${gen}${dates?" \u00b7 "+dates:""}</p>
+    <p>${note}</p>
+    <p style="margin-top:7px"><span class="grade">
+      <span class="sw" style="background:var(${G.v})"></span>${G.label}</span></p>`;
+  const b = stage.getBoundingClientRect();
+  let x = evt.clientX - b.left + 14, y = evt.clientY - b.top + 14;
+  tip.style.opacity = 1;
+  const t = tip.getBoundingClientRect();
+  if (x + t.width > b.width - 8) x = evt.clientX - b.left - t.width - 14;
+  if (y + t.height > b.height - 8) y = Math.max(8, evt.clientY - b.top - t.height - 14);
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+function hide(){ tip.style.opacity = 0; }
+
+const tally = {confirmed:0, likely:0, hypothesis:0, blank:0, empty:0};
+const perGen = [];
+
+for(let ring=1; ring<=RINGS; ring++){
+  const count = 2**(ring-1);
+  const span = TAU/count;
+  const r0 = R[ring-1], r1 = R[ring];
+  let filled = 0;
+  for(let i=0;i<count;i++){
+    const n = count + i;
+    const rec = P[n];
+    const gr = rec ? rec[2] : "empty";
+    if (rec && gr!=="blank") filled++;
+    tally[gr]++;
+    const a0 = -Math.PI/2 + i*span, a1 = a0 + span;
+    let path;
+    if(ring===1){
+      path = document.createElementNS(svgNS,"circle");
+      path.setAttribute("cx",CX); path.setAttribute("cy",CY); path.setAttribute("r",r1);
+    } else {
+      path = document.createElementNS(svgNS,"path");
+      path.setAttribute("d", wedgePath(a0,a1,r0,r1));
+    }
+    path.setAttribute("class","wedge");
+    const solid = (gr==="confirmed"||gr==="likely"||gr==="hypothesis");
+    path.setAttribute("fill", solid ? `var(${GRADE[gr].v})`
+                       : (gr==="blank" ? "var(--g-blank)" : "var(--empty)"));
+    if(gr==="blank"){
+      path.setAttribute("stroke","var(--blank-ink)");
+      path.setAttribute("stroke-width","2.5");
+      path.setAttribute("stroke-dasharray","7 5");
+    }
+    path.dataset.n = n;
+    gW.appendChild(path);
+
+    if(!rec) continue;
+    // label
+    const mid = (a0+a1)/2;
+    const radial = ring >= 4;
+    let outer = r1;
+    if(radial){
+      let lo = 2*n, hi = 2*n+1, k = ring+1;
+      while(k<=RINGS){
+        let any=false;
+        for(let m=lo;m<=hi;m++) if(P[m]) {any=true;break;}
+        if(any) break;
+        outer = R[k]; k++; lo*=2; hi=hi*2+1;
+      }
+    }
+    const t = document.createElementNS(svgNS,"text");
+    const onFill = solid;
+    t.setAttribute("class","lbl"+(onFill?" on-fill":""));
+    if(ring===1){
+      t.setAttribute("x",CX); t.setAttribute("y",CY-4);
+      t.setAttribute("text-anchor","middle");
+    } else if(!radial){
+      const rm = (r0+r1)/2;
+      const [x,y] = pol(mid, rm);
+      t.setAttribute("x",x); t.setAttribute("y",y+(rec[1]?-3:4));
+      t.setAttribute("text-anchor","middle");
+      let rot = deg(mid)+90;
+      if (rot>90 && rot<270) rot -= 180;
+      t.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+    } else {
+      const left = Math.cos(mid) < 0;
+      // run outward through at most one empty ring, never past the chart's edge
+      // the outermost ring may run into the margin; inner rings only into one empty ring
+      const cap = (ring === RINGS) ? R[RINGS] + 86
+                                   : Math.min(outer, R[ring+1], R[RINGS]-6);
+      const spill = cap > r1 + 12 && (outer > r1 || ring === RINGS);
+      const start = r0 + 7;
+      const end   = spill ? cap : r1 - 7;
+      const rr = start;
+      const [x,y] = pol(mid, rr);
+      t.setAttribute("x",x); t.setAttribute("y",y+3.5);
+      t.setAttribute("text-anchor", left ? "end" : "start");
+      let rot = deg(mid);
+      if (left) rot -= 180;
+      t.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+      if (spill) t.setAttribute("class","lbl spill"); // crosses fill and empty: dark ink + halo
+      t.dataset.span = (end - start);
+    }
+    const avail = ring===1 ? 150
+                : (radial ? (+t.dataset.span || (r1-r0-14))
+                          : (span*((r0+r1)/2) - 10));
+    t.textContent = fit(rec[0], avail);
+    gL.appendChild(t);
+
+    if(rec[1] && ring<=3){
+      const rm = (r0+r1)/2;
+      const [x,y] = (ring===1) ? [CX, CY+14] : pol(mid, rm);
+      const d = document.createElementNS(svgNS,"text");
+      d.setAttribute("class","dt"+(onFill?" on-fill":""));
+      d.setAttribute("text-anchor","middle");
+      d.setAttribute("x", ring===1?CX:x); d.setAttribute("y", ring===1?CY+14:y+12);
+      if(ring>1){
+        let rot = deg(mid)+90;
+        if (rot>90 && rot<270) rot -= 180;
+        d.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+      }
+      d.textContent = rec[1];
+      gL.appendChild(d);
+    }
+  }
+  perGen.push({gen:ring, filled, of:count});
+}
+
+g.addEventListener("mousemove", e=>{
+  const p = e.target.closest(".wedge");
+  document.querySelectorAll(".wedge.hit").forEach(w=>w.classList.remove("hit"));
+  if(!p){ hide(); return; }
+  p.classList.add("hit");
+  show(e, +p.dataset.n);
+});
+g.addEventListener("mouseleave", ()=>{ hide();
+  document.querySelectorAll(".wedge.hit").forEach(w=>w.classList.remove("hit")); });
+
+// legend
+const legend = document.getElementById("legend");
+["confirmed","likely","hypothesis","blank","empty"].forEach(k=>{
+  const G = GRADE[k];
+  const s = document.createElement("span");
+  s.className = "key";
+  const sw = (k==="blank")
+    ? `<span class="sw" style="background:transparent;border:2px dashed var(--blank-ink)"></span>`
+    : `<span class="sw" style="background:var(${k==="empty"?"--empty":G.v});${k==="empty"?"border:1px solid var(--rule)":""}"></span>`;
+  s.innerHTML = sw + G.label + ` <span style="color:var(--text-secondary)">(${tally[k]})</span>`;
+  legend.appendChild(s);
+});
+
+// generation counts
+const counts = document.getElementById("counts");
+perGen.forEach(p=>{
+  const d = document.createElement("div");
+  d.className = "cell";
+  const pct = Math.round(100*p.filled/p.of);
+  d.innerHTML = `<b>${p.filled}<span style="font-size:12px;color:var(--text-secondary)">/${p.of}</span></b>
+                 <span>Gen ${p.gen} &middot; ${pct}%</span>`;
+  counts.appendChild(d);
+});
+
+const totalFilled = perGen.reduce((a,p)=>a+p.filled,0);
+const totalOf = perGen.reduce((a,p)=>a+p.of,0);
+const complete = perGen.filter(p=>p.filled===p.of).length;
+const rest = perGen.filter(p=>p.gen>complete)
+  .map(p=>`${Math.round(100*p.filled/p.of)}%`).join(", ");
+document.getElementById("note").textContent =
+  `${totalFilled} of ${totalOf} ancestral positions are filled across eight generations. `+
+  `Complete through ${complete}, then ${rest}. The dashed wedge is the father of `+
+  `Margaret Jacoups's children, absent from five separate records made over 138 years.`;
+
+// table view (relief for the light-mode contrast warning)
+const tbody = document.querySelector("#tbl tbody");
+Object.keys(P).map(Number).sort((a,b)=>a-b).forEach(n=>{
+  const r = P[n];
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${Math.floor(Math.log2(n))+1}</td><td>${r[0]}</td><td>${r[1]||"\u2014"}</td>
+                  <td>${GRADE[r[2]].label}</td><td>${r[3]}</td>`;
+  tbody.appendChild(tr);
+});
+const tableBtn = document.getElementById("tableBtn"), tbl = document.getElementById("tbl");
+tableBtn.onclick = ()=>{ const open = tbl.hidden; tbl.hidden = !open;
+  tableBtn.setAttribute("aria-expanded", String(open));
+  tableBtn.textContent = open ? "Hide table" : "Table view"; };
+
+// theme toggle
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.onclick = ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur==="dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  themeBtn.textContent = next==="dark" ? "Light" : "Dark";
+};
+
+// zoom + pan
+let vb = {x:0,y:0,w:1200,h:1200};
+function apply(){ fan.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+fan.addEventListener("wheel", e=>{
+  e.preventDefault();
+  const r = fan.getBoundingClientRect();
+  const mx = vb.x + (e.clientX-r.left)/r.width*vb.w;
+  const my = vb.y + (e.clientY-r.top)/r.height*vb.h;
+  const k = e.deltaY > 0 ? 1.12 : 1/1.12;
+  const nw = Math.min(2400, Math.max(180, vb.w*k));
+  const s = nw/vb.w;
+  vb = {x: mx-(mx-vb.x)*s, y: my-(my-vb.y)*s, w:nw, h:vb.h*s};
+  apply(); hide();
+}, {passive:false});
+let drag=null;
+fan.addEventListener("pointerdown", e=>{ drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};
+  fan.classList.add("drag"); fan.setPointerCapture(e.pointerId); });
+fan.addEventListener("pointermove", e=>{ if(!drag) return;
+  const r = fan.getBoundingClientRect();
+  vb.x = drag.vx - (e.clientX-drag.x)/r.width*vb.w;
+  vb.y = drag.vy - (e.clientY-drag.y)/r.height*vb.h; apply(); });
+["pointerup","pointercancel"].forEach(ev=>fan.addEventListener(ev, e=>{
+  drag=null; fan.classList.remove("drag"); }));
+document.getElementById("resetBtn").onclick = ()=>{ vb={x:0,y:0,w:1200,h:1200}; apply(); };
+</script>
+</div>
+</div>
+
+  <p>Read it as a map of work rather than a portrait. Generations one to four are complete: sixteen
+  people, all documented. Generation five is at fourteen of sixteen. Then it falls away sharply, and
+  the falling away is not random. The deep Chastain wedge runs back five more generations because
+  that family left wills, estate settlements and land records. The Jacobs wedge stops almost at once,
+  because the people in it owned nothing the courts thought worth recording.</p>
+
+  <p><strong>One wedge is drawn with a dashed red outline rather than left blank.</strong> It is the
+  father of Margaret Jacoups's children, and it is empty not because nobody has looked but because
+  five separate legal records made across 138 years all decline to name him. An absence that
+  consistent is a finding. It would be dishonest to leave it off the chart.</p>
+</section>
+
+<section class="leaf" id="fathers">
+  <span class="folio">Chapter III</span>
+  <p class="chapno">Chapter III</p>
+  <h2>The father's side</h2>
+  <p class="deck">Jacobs, Bearden, Mashburn and Baker — four families inside about twenty miles of
+  each other, who kept marrying each other's neighbours.</p>
+
+  <h3>Jacobs, or Jacoups</h3>
+  <p class="lead">The line runs back cleanly for four generations and then meets a wall that this
+  project has spent most of its time on. <strong>Curtis Leon Jacobs</strong> <span class="g c">Confirmed</span>
+  was born 14 May 1923 at Boaz and died 27 December 2014, buried at Whitesboro Cemetery; his World
+  War II draft card, filled in at Alabama City in June 1942, gives the birthplace in his own account.
+  He was discharged from the army at Memphis on 5 February 1946, and he and Lorene were married for
+  seventy-three years.</p>
+
+  <p>His father was <strong>General Jacobs</strong> <span class="g c">Confirmed</span>, born 9 May
+  1904 in Etowah County and dead in January 1989 — a minister, recorded in one newspaper as "Rev
+  General Jacobs", and known in the family as <strong>Buck</strong>. General was his given name, not
+  a rank. He married <strong>Alma Arbaner Bearden</strong>, and five of their children's marriage
+  records name the two of them together, which is how the link is held.</p>
+
+  <p>Behind him stands <strong>James J. Jacobs</strong> <span class="g c">Confirmed</span>, called
+  <em>Can</em>, born 18 March 1854 at Rodentown in DeKalb County and dead in 1939 at Boaz, aged
+  eighty-four. He married <strong>Mary Jane Upton</strong>, whose own parents are now known —
+  <strong>Henry Upton</strong> (c.1835–1920) and <strong>Sarah "Sallie" Bolin</strong>
+  <span class="g c">Confirmed</span>. James is the man who, in 1906, applied to the United States for
+  a share of a Cherokee settlement, and whose application turned out to hold the single most
+  important document in this book. Chapter VII is his.</p>
+
+  <p>And behind James stands his mother, <strong>Margaret Jacoups</strong>, born about 1828 in
+  Alabama and dead on 11 May 1899 <span class="g c">Confirmed</span>. She appears in the censuses of
+  1850, 1860, 1870 and 1880, bearing children across those years, and at no point is a husband
+  recorded with her. In 1860, in Marshall County, she is the head of her own household with four
+  children. The 1880 census of DeKalb County gives her relationship to James in one word —
+  <em>Mother</em> — and that single word is what makes the link between them a fact rather than an
+  inference.</p>
+
+  <h3>Bearden</h3>
+  <p>Alma's family was opened only in the last days of this research and went back two generations at
+  once. Her parents were <strong>George Henry Bearden</strong> (1866–1926) and <strong>Mary Frances
+  Glenn</strong> (1871–1910) <span class="g c">Confirmed</span>; behind them, <strong>James Marion
+  Bearden</strong> (1831–1912) and <strong>Barbara Caroline Sauls</strong> (1834–1890)
+  <span class="g c">Confirmed</span> from the 1880 Fairview census.</p>
+
+  <p>George Henry Bearden is buried at Rodentown, in the same small graveyard as Margaret Jacoups.
+  That is not a coincidence and it is not sentiment: it is the reason a Bearden daughter married a
+  Jacobs son. These families lived within sight of one another.</p>
+
+  <p>One detail is recorded here because it is odd and because leaving it out would be a kind of
+  editing: Alma appears in one enumeration at the age of sixteen described as
+  <em>widowed</em>. No marriage or death has been found to explain it, and it may simply be an
+  enumerator's error. It is logged as an open question <span class="g h">Hypothesis</span> rather
+  than told as a story.</p>
+
+  <h3>Mashburn</h3>
+  <p><strong>Mildred Lorene Mashburn</strong> <span class="g c">Confirmed</span> was born 26 May 1918
+  and died 20 September 2019 at the age of a hundred and one — the longest life in this book by some
+  margin. Her obituary describes her as the youngest of thirteen children and names her parents,
+  <strong>Ozias Almerene Mashburn</strong> (c.1866–1937) and <strong>Dolly Alice Baker</strong>.
+  She sewed, quilted, painted and crocheted, and was buried from Whitesboro Baptist Church.</p>
+
+  <p>Ozias was born in <strong>Tennessee</strong> <span class="g l">Likely</span>, which makes the
+  Mashburns the one branch on this side that arrived from outside the immediate neighbourhood. His
+  father was <strong>Noah Mashburn</strong> <span class="g c">Confirmed</span> by the 1880 census,
+  who had married Rody Holden on 7 August 1848 in Gilmer County, Georgia. Dolly Alice Baker's parents
+  are now known too: <strong>William Harrison Baker</strong> (1847–1939) and <strong>Francis Louise
+  Shores</strong> (1848–1941) <span class="g c">Confirmed</span>.</p>
+</section>
+
+<section class="leaf" id="mothers">
+  <span class="folio">Chapter IV</span>
+  <p class="chapno">Chapter IV</p>
+  <h2>The mother's side</h2>
+  <p class="deck">Chastain, Quinn, Johnson, Black and Tanner — the deepest line in the book, and the
+  most stubborn dead end in it, side by side.</p>
+
+  <h3>Chastain</h3>
+  <p class="lead"><strong>Forney Crate Chastain</strong> <span class="g c">Confirmed</span>, called
+  Red, was born 29 March 1906 in Jackson County and died 28 June 1980 at Gadsden. He retired from
+  Republic Steel after twenty-five years, belonged to Bellevue Baptist Church and to the Attalla
+  Masonic lodge, and is buried at Crestwood Memorial Cemetery in the Garden of Hymns. He married
+  <strong>Mertie Undine Quinn</strong> on 28 April 1929.</p>
+
+  <p>His father was <strong>Tilton Perino Chastain</strong> (1877–1951) <span class="g l">Likely</span>,
+  born in Cherokee County, Alabama, who was living at Fork in Hall County, Georgia in 1880 and in
+  Jackson County, Alabama by 1900 — so the family crossed from Georgia into Alabama in those twenty
+  years. He married <strong>Louise Delania Johnson</strong> (1880–1958).</p>
+
+  <p>Behind him, <strong>William Henry Harrison Chastain</strong> (1840–1883) married
+  <strong>Georgia Ann Elizabeth Tanner</strong> at Cedar Bluff in Cherokee County on 8 December 1872
+  — and the link from him up to <strong>William Cunningham Chastain</strong> and then to
+  <strong>Abraham Chastain Jr.</strong> (1793–1863) is <span class="g c">Confirmed</span> by Abraham's
+  own will, which names "my Son William C. Chastain" and "my Grandson William H. H. Chastain" in the
+  same document. One sheet of paper holding three generations is worth a great deal more than a
+  dozen agreeing websites.</p>
+
+  <h4>The Huguenot question, answered honestly</h4>
+  <p>The family story is that the Chastains were French Huguenots who came to Virginia. Here is what
+  can actually be said. <strong>Chastain is genuinely a Huguenot surname</strong>, and it is genuinely
+  tied to Manakin Town in Goochland County, Virginia, the settlement granted in 1700 to refugees who
+  fled France after the Edict of Nantes was revoked in 1685. John's is a Southern Chastain line of
+  the right period, following the right migration path — South Carolina, then north Georgia, then
+  Alabama.</p>
+
+  <p><strong>But no record joins the two.</strong> Everything above Abraham Chastain Sr. rests on a
+  shared online tree. The published 1886 Manakin Town records name many Chastains and no Abraham.
+  The Internet Archive holds no Chastain genealogy; the standard association volumes are modern and
+  in copyright. DNA cannot test a link seven generations back. So the honest sentence, and the one
+  this book will stand behind, is that the connection is <span class="g u">Unproven</span> — not
+  disproved, not likely, simply not shown. Anyone who repeats it as fact is repeating a website.</p>
+
+  <p>What <em>is</em> on paper is Abraham Chastain's estate settlement of 1823 in Greenville
+  District, South Carolina <span class="g c">Confirmed</span>: it names every heir, divides
+  $1,074.87, describes four hundred and thirty acres on the South Tyger River, and gives the widow
+  her third.</p>
+
+  <h3>Quinn</h3>
+  <p><strong>Henry Edgar Quinn</strong> (1878–1971) <span class="g c">Confirmed</span> was for most
+  of this project a wall. On his 1900 census page, the columns for his parents' birthplaces are blank
+  while every other household on the sheet is filled in — the signature of a man who did not know, or
+  who had been raised away from the people who would have told him.</p>
+
+  <p>The wall came down at the very end, from his own death record of 1971, which names his parents:
+  <strong>John Quinn</strong> and <strong>Nancy McCugh</strong> <span class="g c">Confirmed</span>.
+  The spelling matters. This project had carried her as <em>McHugh</em> for days, on a guess, and
+  every search under that spelling failed. The record says McCugh.</p>
+
+  <p>His wife was <strong>Sara Alice Black</strong> (1883–1971), whose parents are now also known:
+  <strong>William Jesse Black</strong> (1854–1901) and <strong>Martha Ann "Mattie" Cook</strong>
+  (1858–1895) <span class="g c">Confirmed</span>, settled by the 1900 Gum Springs household, where
+  William Black appears with his daughter Alice and his son-in-law Edgar Quinn under the same roof.
+  Mattie Cook has a chapter of her own reason to be remembered, in Chapter VIII.</p>
+
+  <h3>Tanner</h3>
+  <p>Georgia Ann Tanner brought one more generation with her. Her mother was <strong>Sarah A.
+  Tanner</strong> <span class="g c">Confirmed</span>, who heads her own household in the 1880 Jackson
+  County census standing directly beside the Chastains — a widow who brought her children out of
+  Georgia into Alabama after the war, and settled next door to the family her daughter had married
+  into. Her husband, <strong>John T. Tanner</strong>, is the subject of the second half of Chapter VI.</p>
+</section>
+
+<section class="leaf" id="places">
+  <span class="folio">Chapter V</span>
+  <p class="chapno">Chapter V</p>
+  <h2>The country they lived in</h2>
+  <p class="deck">Almost everyone in this book lived and died inside a circle about thirty miles
+  across, on the southern end of the Appalachians.</p>
+
+  <p class="lead">Attalla. Gadsden. Boaz. Whitesboro. Short Creek. Duck Springs. Rodentown. Those
+  seven names account for the great majority of the births, marriages and burials in this book, and
+  they all sit in or just beyond Etowah County, Alabama, where the Coosa River comes down out of the
+  hills. North of them is DeKalb County, with Fort Payne at its centre; north of that, Jackson
+  County; and behind the Mashburns and the Chastains, north Georgia — Hall County, Gilmer County,
+  Lumpkin County — and behind the Chastains again, Greenville District in South Carolina.</p>
+
+  <p>The drift is the classic one: down the spine of the Appalachians and then southwest, Virginia or
+  the Carolinas to Georgia to Alabama, each generation moving a county or two. By the time these
+  families reach Etowah County they stop moving, and the twentieth century finds them in steel —
+  Forney Chastain gave Republic Steel twenty-five years.</p>
+
+  <h3>Short Creek, and why these marriages happened</h3>
+  <p>Here is a small discovery that changes how the whole book reads. <strong>Henry Upton</strong>
+  (in 1900 and 1910), <strong>James "Can" Jacobs</strong> (in 1910, 1920 and 1930) and <strong>George
+  Henry Bearden</strong> (in 1920) all lived in the <strong>Short Creek precinct of Etowah
+  County</strong> <span class="g c">Confirmed</span>. The Beardens and the Jacobses share the
+  graveyard at Rodentown.</p>
+
+  <p>So when James Jacobs married Mary Jane Upton, and when his son married Alma Bearden, those were
+  not chance meetings. They were the neighbours' daughters. Three of the four families on the
+  father's side of this book were living in the same precinct at the same time. The tree is a map of
+  one small place.</p>
+
+  <h3>The Fort Payne habit</h3>
+  <p>Five marriages in this family were made at Fort Payne, in DeKalb County, one county over from
+  where almost everyone lived: James J. Jacobs and Mary Jane Upton in 1879, Curtis Leon Jacobs and
+  Lorene Mashburn in 1941, two of Leon's brothers in 1951 and 1960, and John Barry Jacobs and Judine
+  Chastain in 1964. Eighty-five years, four generations, one courthouse.</p>
+
+  <p>John remembers a parent saying DeKalb did not require a blood test. That is a reasonable thing
+  to have been told and it may well be why the twentieth-century couples went
+  <span class="g h">Hypothesis</span>, but it cannot be the whole explanation: Alabama's blood-test
+  law was statewide, and it does not touch 1879 at all. Something about that courthouse suited this
+  family for the better part of a century, and we do not know what.</p>
+</section>
+
+<section class="leaf" id="wars">
+  <span class="folio">Chapter VI</span>
+  <p class="chapno">Chapter VI</p>
+  <h2>Three wars, and one soldier who cannot be found</h2>
+  <p class="deck">What the military records hold, and what they refuse to give up.</p>
+
+  <h3>Private John V. Quinn, killed Christmas Eve 1944</h3>
+  <p class="lead"><strong>John V. "Johnnie" Quinn</strong> <span class="g c">Confirmed</span>, born
+  14 November 1923, was a younger brother of John's grandmother Undine. He served in Company E of the
+  <strong>317th Infantry Regiment, 80th Infantry Division</strong>, and was <strong>killed on 24
+  December 1944</strong>, during the Battle of the Bulge. He was twenty-one.</p>
+
+  <p>The 80th Division had been pulled out of the line in Lorraine and sent north at speed when the
+  German offensive broke through the Ardennes; by Christmas Eve it was fighting toward Bastogne. In
+  1948, like thousands of others, his body was brought home. He lies at Crestwood in Gadsden, in the
+  same cemetery as his sister and her husband, and his 1948 headstone application is the document
+  that confirms it.</p>
+
+  <figure>
+    <div class="slot"><b>Plate</b>Headstone application, 1948 — to be added</div>
+    <figcaption>The War Department form ordering his marker. It is the record that ties the soldier
+    killed in the Ardennes to the grave at Gadsden.</figcaption>
+  </figure>
+
+  <h3>Noah Mashburn, Confederate infantry, 1862</h3>
+  <p><strong>Noah Mashburn</strong>, John's great-great-great-grandfather on his grandmother's side,
+  served in the <strong>8th Battalion, Georgia Infantry, in 1862</strong> <span class="g l">Likely</span>,
+  with the Army of Tennessee. The qualification is deliberate: the surviving service cards carry no
+  age and no county, so they fit this Noah Mashburn without proving he is the man. Henderson's
+  <em>Roster of the Confederate Soldiers of Georgia</em>, which would settle it, has never been put
+  online.</p>
+
+  <h3>John T. Tanner, "killed in battle"</h3>
+  <p>And then there is a soldier who will not be found at all. Georgia Ann Tanner, applying to the
+  State of Alabama for a widow's or daughter's pension, swore that her father <strong>John T.
+  Tanner</strong> was <strong>killed in battle in the civil war</strong>. She said it on a state form,
+  under oath, and she had no obvious reason to invent it.</p>
+
+  <p>The entire national index of Civil War soldiers contains exactly one Georgia John T. Tanner, and
+  he is <strong>ruled out</strong> <span class="g c">Confirmed</span> — wrong age, wrong county,
+  wrong wife, and he died of camp fever at home rather than in battle. There is no John T. Tanner in
+  the Alabama records at all. So he was indexed under a name we have not guessed, or he served in a
+  unit whose records are lost, or he did not serve. His death still sits between 1862 and 1865,
+  because his widow Sarah brought the children out of Georgia after the war
+  <span class="g l">Likely</span>.</p>
+
+  <p>It is worth saying plainly what this means. A man can be remembered by his own daughter as
+  having been killed in battle, and leave no trace that any index can find. The record is not a
+  complete list of what happened. It is a list of what was written down and survived.</p>
+</section>
+
+<section class="leaf" id="margaret">
+  <span class="folio">Chapter VII</span>
+  <p class="chapno">Chapter VII</p>
+  <h2>Margaret Jacoups, and a question asked in Washington</h2>
+  <p class="deck">The heart of this book. A woman born about 1828 who appears in four censuses with
+  no husband; her son's application to the United States in 1906; and the reason the answer he gave
+  cannot be read on its own.</p>
+
+  <p class="lead">Margaret Jacoups is the furthest the Jacobs line goes, and she is also the most
+  documented person in it, because in 1906 her son tried to get money from the federal government and
+  the government wrote everything down. What that file contains is not a family story. It is a
+  transaction between a man in rural Alabama and a clerk in Washington, and it has to be read as one.</p>
+
+  <h3>What is certain</h3>
+  <p>She was born about 1828 in Alabama and died on <strong>11 May 1899</strong>. She is buried at
+  Liberty United Baptist Church Cemetery at Rodentown in DeKalb County, under a weathered stone, with
+  thirteen Jacobs memorials around her in a family plot. The date on her grave matches to the day the
+  date her son swore to in 1908 <span class="g c">Confirmed</span>. She bore at least five children
+  between about 1849 and 1861 — John H., Polly, Frances, James and one more — and in every record in
+  which she appears, she appears alone.</p>
+
+  <p>In 1850 she is twenty-five and a dependent in the household of Jeremiah Roden. In 1860, in
+  Marshall County, she heads her own household with four children. In 1870 and 1880 she is still
+  there, still with no husband. There is no marriage record for her anywhere.</p>
+
+  <h3>The application</h3>
+  <p>In 1906 her son <strong>James J. Jacoups</strong> of Mountainboro applied, for himself and five
+  children, to the commission that was distributing a Cherokee settlement — what is now called the
+  Guion Miller roll. On 30 November 1906 two elderly neighbours, <strong>William N. Roden</strong>
+  (77) and a second man whose name reads as Leeth or Luth (76), swore an affidavit: they had seen
+  James's grandfather and grandmother, and it was <em>always said</em> that his grandfather was a
+  Catawba and his grandmother a Creek. The affidavit was filed on 8 January 1907 by a Washington law
+  firm, Bickford, Winans &amp; Clagett of 11th Street NW.</p>
+
+  <p>An examiner read the file and wrote two things to do on its cover: the ancestor's name was not
+  on the roll, so <em>write for more information as to grandparents</em> — and <em>check — slave —
+  see letter &amp; affidavit</em>.</p>
+
+  <h3>The question, and the answer</h3>
+  <p>On 14 January 1908, Guion Miller, Special Commissioner of the Court of Claims, wrote to James
+  from the Ouray Building in Washington. The letter asks exactly the two things the examiner had
+  noted. Ten days later James's reply was received, answering the questions point by point, in order.
+  Here they are as they should always be read — together.</p>
+
+  <div class="facing">
+    <div>
+      <h5>The government asks</h5>
+      <p>“Give the names of your grandparents on your mother's side, state where they were born,
+      where they resided in 1835 and 1851. Did they ever live with the Eastern tribe of Cherokees? If
+      so, state when and where. Why have you never been enrolled? <strong>Was your mother a slave? If
+      so, state whether she was a slave of Indians or white people.</strong>”</p>
+      <p class="src">Guion Miller, Special Commissioner of the Court of Claims, Washington,
+      14 January 1908.</p>
+    </div>
+    <div>
+      <h5>James answers</h5>
+      <p>“My Grand Father's name was John Jacoups… they lived with Cherokees in Alabama from 1835 to
+      1854 and went off with them… my mother was raised by a white man, and by her parents and was
+      left here with Mr Roden who raised her… <strong>My mother was a Slave for the whites after the
+      Indians left here, but was a Slave for the Indians up till they left.</strong>”</p>
+      <p class="src">James J. Jacoups, Mountainboro, Alabama; received 24 January 1908.</p>
+    </div>
+  </div>
+
+  <p><strong>Look at the words.</strong> Miller wrote "a slave of Indians or white people". James
+  wrote "a Slave for the whites… a Slave for the Indians". He is answering in the questioner's own
+  vocabulary, as the last item on a list of questions he was working through in order. He did not
+  volunteer it. He was asked, by the office that was holding the money, and he answered in the terms
+  he had been handed.</p>
+
+  <p>The jacket was then endorsed <strong>Reject</strong>, and the stated reason was his answer:
+  <em>"Applicant's mother was a slave and applicant was born in slavery."</em> The claim was handled
+  <strong>Ex File</strong> — disposed of on the papers. Nobody travelled to Alabama. Nobody
+  interviewed anyone. A finding that has sat in this family's record for a hundred and eighteen years
+  was made by a clerk in Washington who never met a single person involved.</p>
+
+  <h3>What can be said, and where it stops</h3>
+  <p>Four things are known, and they do not resolve into one story:</p>
+  <ul class="plain">
+    <li><strong>The Commission asked</strong> whether his mother had been a slave, having already
+    decided to ask it. <span class="g c">Confirmed</span></li>
+    <li><strong>James said yes</strong>, in their words, while applying for money.
+    <span class="g c">Confirmed</span></li>
+    <li><strong>The government refused him on that ground</strong>, and wrote the reason on the file.
+    <span class="g c">Confirmed</span></li>
+    <li><strong>Four different enumerators across thirty years recorded Margaret as white</strong> —
+    the colour column blank in 1850 and 1860, "W" in 1870 and 1880, all four images checked. People
+    who were enslaved were not named on the free population schedules at all.
+    <span class="g c">Confirmed</span></li>
+  </ul>
+
+  <p>The first three are a single chain running from a single sentence. The fourth is four
+  independent observations. <strong>The record contradicts itself, and this project does not
+  know.</strong></p>
+
+  <p>There is a reading that fits both halves without calling any document a liar: some form of bound
+  servitude short of chattel slavery — a girl of Indian descent left with a white family, held in
+  service first by Indians and then by whites, and written down as white because the enumerator was
+  recording a household rather than a legal status. That is, almost word for word, what James's own
+  letter describes: <em>given to Mr Roden, who raised her</em>. But it fits the evidence rather than
+  resting on it, and this book will not assert it either.</p>
+
+  <p>What should be resisted is the tidy version in either direction — the version that says she was
+  enslaved and the censuses were wrong, and the version that says the censuses were right and her son
+  invented it for money. Neither is supported. The useful lesson is the one about documents: a
+  sentence read without the question that produced it says something it does not actually say.</p>
+
+  <figure>
+    <div class="slot"><b>Plate</b>Guion Miller's letter and James's reply, January 1908 — to be added</div>
+    <figcaption>Both documents, and the sworn affidavit of November 1906, are in the project's
+    evidence folder. There is a handwritten mark at the head of Miller's letter that is too small to
+    read at the resolution available; it could be a clerk's initials or an abbreviation of
+    "Colored". The two readings mean entirely different things, so neither is repeated here.</figcaption>
+  </figure>
+
+  <h3>Her father, and the Catawba</h3>
+  <p>James named his grandfather: <strong>John Jacoups</strong>. That is the decisive detail, because
+  it means <em>Jacobs was Margaret's own father's surname, not a slaveholder's</em> — which explains
+  the thing no other theory explains, that she carried the name through four censuses with no
+  husband. The family lore John was told, that Margaret had been enslaved by a man named Jacobs, has
+  the name right and the relationship backwards.</p>
+
+  <p>James also said his grandparents lived with the Cherokees in Alabama from 1835 and "went off
+  with them" in 1854. Cherokee removal was 1838–39, so a departure in 1854 looks at first like a
+  muddle. It is not: it is the <strong>Catawba</strong>. Under the Treaty of Nation Ford in 1840 the
+  Catawbas gave up their South Carolina land and began moving to join the Cherokees; the reservation
+  they were promised was never laid out, and in the early 1850s an agent was ordered to collect them
+  and settle them with the Cherokees, reported that he could not, and sent them back. The
+  arrangement broke apart in 1853–54. The date that looked wrong turns out to be the right date for
+  the story James told <span class="g l">Likely</span>.</p>
+
+  <p>That is as far as it goes, and two limits are worth stating. The documented Catawba–Cherokee
+  episode was in North Carolina, and James placed his grandparents in Alabama; that gap is real and
+  open. And <strong>the surname Jacobs does not occur among the Catawba</strong> — the standard
+  compiled genealogy has Jacob only as a given name — so John Jacoups will never be found in a
+  Catawba roll by name. The two neighbours' sworn testimony of 1906, that it was <em>always said</em>
+  his grandfather was Catawba and his grandmother Creek, remains the only evidence there is, and
+  "always said" is what it says.</p>
+</section>
+
+<section class="leaf" id="erased">
+  <span class="folio">Chapter VIII</span>
+  <p class="chapno">Chapter VIII</p>
+  <h2>The people the records were built to lose</h2>
+  <p class="deck">Six people named once, in a will. A mother who disappears from both her daughters'
+  death certificates. A father absent from five legal records across 138 years.</p>
+
+  <h3>Six names in Abraham Chastain's will</h3>
+  <p class="lead">On 24 September 1863, Abraham Chastain Jr. of Hall County, Georgia made his will.
+  It is the document that proves three generations of this family at once, and it is used in Chapter
+  IV for exactly that. It also enslaved six people, and names them:</p>
+
+  <blockquote><p>Liccuda, and her infant Wiley · Warren · Florence · Dick · Cuffy</p></blockquote>
+
+  <p>The 1860 slave schedule for Hall County lists "A. Chastain" with four people whose recorded ages
+  match four of those names <span class="g c">Confirmed</span>. An earlier generation, William
+  Cunningham Chastain, is described on an online tree as a slave owner, but a sweep of the 1850 and
+  1860 schedules nationally finds no such entry, so that claim is <span class="g u">Unsupported</span>
+  and is not repeated here.</p>
+
+  <p><strong>A caution about the six names.</strong> They are read from a transcription made in 2001,
+  not from the original will. Before any of them is printed as a person's name or typed into a search,
+  the spellings must be checked against the document itself. Getting a name wrong is a small error in
+  most of this book; here it is the difference between finding someone and never finding them.</p>
+
+  <p>These six were alive in 1863 and free in 1865. Free people choose surnames, and in 1870 they
+  would have been enumerated under their own names, in their own households, for the first time in
+  their lives — most likely still in Hall County. <strong>Nobody has looked.</strong> Hall County in
+  1870 is a small enough search that this is a real prospect, and it is the first thing this project
+  will do next.</p>
+
+  <p>It would be a strange book that traced one family back two hundred years using a document, and
+  left the people listed as property inside that same document at the point of being counted. They
+  are owed the same effort as anyone else named in these pages, and the effort is owed whether or not
+  it succeeds.</p>
+
+  <hr class="orn">
+
+  <h3>Mattie Cook, twice omitted</h3>
+  <p><strong>Martha Ann "Mattie" Cook</strong> (1858–1895) was the mother of Sara Alice Black. She
+  died at thirty-seven. When her daughters died in turn, the informants on their death certificates
+  gave their mother's name as <em>Alice Cook</em> — borrowing the daughter's own middle name. For
+  decades of records, Mattie's actual first name was simply not there.</p>
+
+  <p>She was recovered by going back to the household itself: the 1900 census of Gum Springs, where
+  William Black appears with his family, and the chain of names can be laid out properly. It is a
+  small restoration, but it is the same kind as the one owed to the six.</p>
+
+  <h3>The father who is in no record</h3>
+  <p>And then the absence this project has spent the most time on. Margaret Jacoups's children have a
+  father, and he is named nowhere:</p>
+
+  <table class="bk">
+    <tr><th>Record</th><th>Date</th><th>Father named?</th></tr>
+    <tr><td>John H. Jacoups's marriage bond, DeKalb Co.</td><td>18 May 1870</td><td>No — surety is a stranger, A. Gove</td></tr>
+    <tr><td>Polly Jacobs's marriage bond to John R. Gaskin</td><td>23 July 1872</td><td>No — cosigner Thomas Batley</td></tr>
+    <tr><td>James J. Jacoups's sworn application, No. 9575</td><td>1906</td><td>No — the father's field is blank</td></tr>
+    <tr><td>Polly's memorial</td><td>1900</td><td>No</td></tr>
+    <tr><td>Margaret's own memorial</td><td>1899</td><td>No</td></tr>
+  </table>
+
+  <p>Both sons and both daughters, at the most formal legal moments of their lives, across
+  <strong>138 years</strong>. Every county record series filmed for DeKalb has now been identified
+  and checked, including the probate oaths and bonds and the eleven reels of loose court files, whose
+  typed index runs straight from Isreal to Jenkins with no Jacobs or Jacoups between them. There is
+  no criminal docket, no county court series and no State docket filmed for DeKalb at all — which is
+  precisely where a bastardy proceeding would have lived. It was never filmed, and it may not
+  survive.</p>
+
+  <p>So the absence is not a gap in the research. It is the finding. One document could still break
+  it: James's 1939 death certificate, which has a box for the father's name and was filled in by one
+  of his sons. It costs fifteen dollars from Montgomery.</p>
+</section>
+
+<section class="leaf" id="mysteries">
+  <span class="folio">Chapter IX</span>
+  <p class="chapno">Chapter IX</p>
+  <h2>What is still unknown</h2>
+  <p class="deck">The honest list, so that whoever picks this up next starts where we stopped rather
+  than where we started.</p>
+
+  <h3>Who fathered Margaret's children</h3>
+  <p>The largest hole in the book. Three routes remain and none of them is an internet search:
+  James's 1939 death certificate, fifteen dollars from the Center for Health Statistics in
+  Montgomery; the living cousins at Rodentown, who have been written to; and the Miscellaneous
+  Testimony volumes of the Guion Miller files at the National Archives at Morrow, Georgia, where
+  neighbours from the same community answered the same questions about the same people.</p>
+
+  <h3>John Jacoups</h3>
+  <p>Margaret's father, named once in his grandson's letter of 1908, said to have lived with the
+  Cherokees in Alabama from 1835 and gone west in 1854. He cannot be found by surname in Catawba
+  records. Removal and muster rolls are the next place to look, and they may hold nothing.</p>
+
+  <h3>Louise Delania Johnson's parents</h3>
+  <p>The last empty position in the fifth generation, with an unresolved conflict about where she was
+  born — one source says Jackson County, Alabama, another says Georgia.</p>
+
+  <h3>The Huguenot link</h3>
+  <p>Unproven, as Chapter IV sets out, and unprovable from free sources. It would take the Manakin
+  Town parish registers read directly, or the association's published volumes, which are in
+  copyright.</p>
+
+  <h3>Two percent that nothing explains</h3>
+  <p>John's DNA results give <strong>2.3% Spanish &amp; Portuguese</strong>, and no ancestor in this
+  book accounts for it. The 88.6% British and Irish fits the family's "mostly English" story well
+  enough. The small Indigenous American and Sub-Saharan African components both fall on the Jacobs
+  side and are consistent with one ancestor each about five or six generations back — which is to
+  say, consistent with Margaret, and with what her son swore in 1908. None of that names a nation or
+  a person, and a percentage is not a pedigree.</p>
+
+  <h3>The mark on Miller's letter</h3>
+  <p>Sixty pixels of handwriting above the application number, unreadable at the resolution we have.
+  It is either an abbreviation of "Colored" or a clerk's initials. One would show the office sorting
+  this family by race; the other means nothing whatever. Settling it needs the original, or a better
+  scan, at the National Archives.</p>
+
+  <div class="endmark">❦ ❦ ❦</div>
+  <p class="note">Nothing in this chapter is a failure. A genealogy that reports only what it found
+  is a worse record than one that also reports, exactly, where it stopped and why.</p>
+</section>
+
+<section class="leaf" id="index">
+  <span class="folio">Chapter X</span>
+  <p class="chapno">Chapter X</p>
+  <h2>Index of ancestors</h2>
+  <p class="deck">Every person this project has placed in John's direct line, with their generation,
+  their dates, and the grade of the evidence that puts them there. Built from the same data as the
+  fan chart, so the two can never disagree.</p>
+  <table class="bk" id="idxTable">
+    <thead><tr><th>Ancestor</th><th>Dates</th><th>Gen.</th><th>Evidence</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="note" id="idxNote"></p>
+</section>
+
+<section class="leaf" id="sources">
+  <span class="folio">Chapter XI</span>
+  <p class="chapno">Chapter XI</p>
+  <h2>Sources</h2>
+  <p class="deck">Where each kind of claim in this book comes from. Online trees are not in this
+  list, because they were not used as evidence.</p>
+
+  <h3>Federal records</h3>
+  <ul class="plain">
+    <li><strong>United States census, 1850–1950.</strong> Population schedules for DeKalb, Marshall,
+    Etowah and Jackson counties, Alabama, and Hall County, Georgia. Images read directly where the
+    claim depended on them — in particular Margaret Jacoups in 1850, 1860, 1870 and 1880.</li>
+    <li><strong>Slave schedules, 1850 and 1860.</strong> Hall County, Georgia, and a national sweep
+    for Chastain and Jacobs holders.</li>
+    <li><strong>Eastern Cherokee applications (Guion Miller), M1104.</strong> Application
+    <strong>No. 9575</strong>, James J. Jacoups and five children, Mountainboro, Alabama: the jacket,
+    the folder cover, the affidavit of 30 November 1906, Guion Miller's letter of 14 January 1908,
+    and James's reply received 24 January 1908. Also Miller's printed report to the Court of Claims,
+    which is name-searchable and saves hours of film reading.</li>
+    <li><strong>World War II draft registration cards</strong>, Alabama — Curtis Leon Jacobs,
+    General Jacobs, Forney Crate Chastain, Cecil Starling Chastain.</li>
+    <li><strong>Headstone application, 1948</strong>, for Pvt. John V. Quinn.</li>
+    <li><strong>Confederate service records</strong>, Georgia, for Noah Mashburn; and the national
+    Civil War soldiers index, searched for John T. Tanner.</li>
+  </ul>
+
+  <h3>State and county records</h3>
+  <ul class="plain">
+    <li><strong>Alabama county marriages, 1711–1992</strong> — including the 1964 and 1941 Fort Payne
+    marriages, and the DeKalb marriage bonds of John H. Jacoups (1870) and Polly Jacobs (1872).</li>
+    <li><strong>Alabama deaths, 1908–1974</strong> — Ozias Mashburn, Henry Edgar Quinn, James J.
+    Jacobs.</li>
+    <li><strong>Alabama military discharges, c.1819–1963.</strong></li>
+    <li><strong>DeKalb County probate and court records</strong>, films examined and found not to
+    hold the series required; <strong>Greenville District, South Carolina</strong>, estate settlement
+    of Abraham Chastain, 1823; <strong>Hall County, Georgia</strong>, will of Abraham Chastain Jr.,
+    24 September 1863.</li>
+    <li><strong>Alabama Civil War pension applications</strong> — Georgia Ann Tanner Chastain.</li>
+  </ul>
+
+  <h3>Published and compiled works</h3>
+  <ul class="plain">
+    <li>Ian Watson, <em>Catawba Indian Genealogy</em> — used for the Treaty of Nation Ford, the
+    1850s Catawba–Cherokee episode, and the absence of the surname Jacobs among the Catawba.</li>
+    <li>Records of the Manakin Town Huguenot settlement, published 1886 — searched for Abraham
+    Chastain, who is not in them.</li>
+  </ul>
+
+  <h3>Family and memorial sources</h3>
+  <ul class="plain">
+    <li>Obituaries: Mildred Lorene Mashburn Jacobs (2019), Forney Crate Chastain (1980), and others.</li>
+    <li>Find a Grave memorials, used as <em>hints</em> and never as evidence — including Margaret
+    Jacoups, memorial 49647543, whose page carries two photographs of the stone and a portrait
+    captioned as thought to be of her but not proven. Note that the small modern plaque at the foot
+    of her grave is a family statement, not an 1899 record, and is described that way throughout
+    this book.</li>
+    <li>What John was told by his family, December 2026 — recorded as family memory, and tested
+    against records wherever a record exists.</li>
+  </ul>
+
+  <div class="endmark">❦</div>
+  <p class="note">This book was assembled in three days, which is only possible because the records
+  are now searchable. It is a snapshot. The research files that stand behind it — the full tree with
+  every citation, the open leads, and the log of dead ends — are kept alongside it, and the next
+  person to work on this should start there.</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var cover=document.getElementById('cover'),b=document.getElementById('book3d'),nav=document.getElementById('topnav');
+  function open(){
+    if(cover.classList.contains('gone'))return;
+    b.classList.add('opening');
+    setTimeout(function(){cover.classList.add('gone');nav.hidden=false;},620);
+  }
+  b.addEventListener('click',open);
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+
+  // nav highlight
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var i=secs.indexOf(e.target);
+      if(i<0)return;
+      links.forEach(function(l){l.classList.remove('here');});
+      links[i].classList.add('here');
+      var l=links[i];
+      if(l.offsetLeft<nav.scrollLeft||l.offsetLeft>nav.scrollLeft+nav.clientWidth-80)
+        nav.scrollTo({left:Math.max(0,l.offsetLeft-60),behavior:'smooth'});
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)io.observe(s);});
+
+  // index of ancestors, built from the fan chart's own data
+  function buildIndex(){
+    if(typeof P==='undefined')return;
+    var GRADE={confirmed:['Confirmed','c'],likely:['Likely','l'],hypothesis:['Hypothesis','h'],blank:['Never named','u'],unknown:['Never named','u']};
+    var rows=[];
+    Object.keys(P).forEach(function(k){
+      var n=+k,p=P[k];
+      if(!p||!p[0])return;
+      var gen=Math.floor(Math.log(n)/Math.LN2)+1;
+      rows.push({name:p[0],dates:p[1]||'',gen:gen,grade:p[2]||'confirmed'});
+    });
+    var SUFFIX=/^(sr|jr|i{1,3}|iv)\.?$/i;
+    function surname(n){
+      var w=n.replace(/[\u2018\u2019'"]/g,'').split(/\s+/).filter(Boolean);
+      while(w.length>1&&SUFFIX.test(w[w.length-1]))w.pop();
+      return w.length?w[w.length-1]:n;
+    }
+    rows.sort(function(a,b){
+      return surname(a.name).localeCompare(surname(b.name))||a.name.localeCompare(b.name);
+    });
+    var tb=document.querySelector('#idxTable tbody');
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      var g=GRADE[r.grade]||GRADE.confirmed;
+      [r.name,r.dates,'Gen '+r.gen].forEach(function(v){
+        var td=document.createElement('td');td.textContent=v;tr.appendChild(td);
+      });
+      var td=document.createElement('td');
+      var sp=document.createElement('span');
+      sp.className='g '+g[1];sp.textContent=g[0];
+      td.appendChild(sp);tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    document.getElementById('idxNote').textContent =
+      rows.length+' people are placed in John\u2019s direct line, out of 255 positions in eight generations. '+
+      'The other 208 are not lost \u2014 they are simply not yet found.';
+  }
+  if(document.readyState!=='loading')buildIndex();else document.addEventListener('DOMContentLoaded',buildIndex);
+})();
+</script>
+</body>
+</html>

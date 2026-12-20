@@ -44,3 +44,11 @@ marriage bonds — all leave the name of her children's father blank. The one co
 would have held the answer was never filmed.
 
 That empty wedge in the fan chart is the most honest thing in this repository.
+
+## The family book
+
+**[Read the family book](https://gophereverett.github.io/jacobs-genealogy/book.html)** — a single
+self-contained HTML file (84 KB, so it attaches to any email). Eleven chapters: the pedigree, the
+fan chart, the father's and mother's sides, the places, the wars, the chapter on Margaret Jacoups
+and the question Guion Miller asked in 1908, the people this family's records were built to lose,
+the open mysteries, an index of every ancestor and the sources.
