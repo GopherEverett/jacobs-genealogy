@@ -65,7 +65,31 @@ Find a Grave transcriptions and user-added tree links count as hints, not eviden
 - Known in the family as **"Buck"** [Family (John), 20 Dec 2026]. Worth searching under it:
   newspapers, obituaries and Find A Grave often carry the name a man was actually called.
 - Married P9 Alma Bearden [Confirmed: named as her husband on five of their children's marriage records]
-- Children: Leon (P4), Wilmer, Margaret (Whitt), Martha (Mosley), Betty Louise (Smith), Jeanne Ruth (Cosper), Willma E [Likely]
+- Children: **two sons and the daughters.** Sons: Curtis Leon (P4) and **Wilmer Edsel** (below).
+  Daughters: Margaret (Whitt), Martha (Mosley), Betty Louise (Smith), Jeanne Ruth (Cosper), and a
+  "Willma E" who is probably a mis-transcription of Wilmer and should not be counted twice until a
+  record shows her separately. [Likely]
+- **Leon had ONE brother, and that brother never married** [Family testimony: his daughter Joan Jacobs
+  Robinson, relayed by John, 28 Dec 2026]. This corrects an earlier claim in this project — see the
+  correction block at the end of this file.
+
+### P8a. Pvt. Wilmer Edsel "Crickett" Jacobs, 1924-1944 — Leon's only brother
+- Born **22 December 1924, Etowah County**; son of General "Buck" Jacobs and Alma Arbaner Bearden
+  [Likely: 116th Infantry Regiment Roll of Honor, which names both parents; no primary record read yet]
+- Drafted June 1943 while working as a farm hand; sent to England after basic training
+- **K Company, 116th Infantry Regiment, 29th Division.** Trained for and took part in the D-Day
+  landing on **Omaha Beach**
+- **Killed in action 17 June 1944, aged 19.** Joan says at **Couvains, France** [Family testimony:
+  Joan, 28 Dec 2026]. The two fit: the 29th Division was fighting through Couvains toward Saint-Lo in
+  exactly those days, and the roll of honor gives the date without the place, while Joan gives the
+  place without needing the date.
+- **Repatriated 1952 and buried at Whitesboro Cemetery**, with Leon, Lorene and many of the family
+- **Never married** [Family testimony: Joan]
+- CONFLICT to resolve: the roll of honor says his brother Leon "served in the U.S. Navy"; this file
+  has Leon discharged 5 Feb 1946 at Memphis per Alabama Military Discharges, which we read as Army.
+  One of the two is wrong. The discharge record is the better source; check which branch it names.
+- To confirm from records: his draft card, the 1952 headstone application or repatriation paperwork,
+  his Find A Grave memorial at Whitesboro, and the 1930/1940 censuses of the household.
 - 1940 Short Creek precinct 21; 1950 Duck Springs precinct 10, Etowah Co.
 - Son of P16 James J. Jacobs and P17 Mary J. Jacobs [Likely: 1910 census, Short Creek, age 5, siblings Lewis C., Polly E., Monroe R. Needs image.]
 
@@ -603,3 +627,54 @@ Warren, Florence, Dick, Cuffy. Free in 1865, they would appear under their own s
 Hall County, Georgia census**, most likely for the first time. Nobody has looked. *The spellings come
 from a 2001 transcription and must be checked against the original will images before they go into a
 search box or into print.*
+
+---
+
+## CORRECTION 2026-12-28 — "two of Leon's brothers married in 1951 and 1960" was wrong
+
+**Joan Jacobs Robinson, Leon's daughter, says Leon had only one brother, that he never married, and
+that he was killed in the war at nineteen at Couvains, France.** She is right, and the project was
+wrong. [Family testimony: Joan, relayed by John]
+
+### What the claim was and where it came from
+This project repeatedly stated that five marriages in the family were made at Fort Payne, DeKalb
+County — 1879, 1941, **1951, 1960** and 1964 — and described the 1951 and 1960 entries as marriages
+of **two of Leon's brothers**. That sentence reached `questions-for-aunt-joan.md`, the family book,
+and the project's standing notes.
+
+**It was never written into this file with a source.** It came out of an early browse of the Alabama
+county marriage index and was carried forward in prose without ever being graded or cited. That is
+exactly the failure the labelling rules exist to prevent, and it is logged here rather than quietly
+deleted.
+
+### The likely explanation, not yet re-verified
+Line for line, this file already contained the contradiction. It says General Jacobs is
+**"named as her husband on five of their children's marriage records"**. Leon married in 1941. If
+Wilmer never married, then the other four of those five records are **daughters'** marriages — and
+a daughter marrying in 1951 or 1960 appears in the index under the surname Jacobs with General
+Jacobs named as her father. **The two entries were almost certainly sisters, read as brothers.**
+[Hypothesis — stated as the likely reading, not as fact]
+
+**This has NOT been re-checked against the index**, because the session that could read FamilySearch
+has ended. Until someone pulls those two entries and reads the names, the honest statement is: two
+Jacobs marriages were recorded at Fort Payne in 1951 and 1960, the people in them have not been
+identified, and they were not Leon's brothers.
+
+### What this does to the Fort Payne pattern
+The pattern was already weakened on 20 Dec, when Judine said her own 1964 ceremony was in Etowah
+County and it became clear a county marriage index records where the **licence** was issued, not
+where the couple stood. This correction weakens it again from the other side: of the five entries,
+one is now known to be a licence rather than a wedding, and two are of unidentified people.
+
+**What can still be said:** Jacobs family marriages were repeatedly recorded at the DeKalb courthouse
+across several generations. **What cannot:** that five weddings took place there, or that any
+particular relative married there, apart from Leon and Lorene in 1941 and Judine's licence in 1964.
+
+### Standing lesson
+Joan's correction found something no record search had. A living relative who was *there* outranks an
+index entry, and this is the second time in ten days that family testimony has overturned something
+the project had taken from an index — the first being Judine on Etowah County. Ask the family first.
+
+### Also from Joan
+She says other DeKalb marriage information is wrong too, without saying which. Until she specifies,
+treat every unsourced DeKalb marriage statement in this project as suspect.

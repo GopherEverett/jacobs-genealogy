@@ -92,14 +92,25 @@ family that raised Margaret), **Leeth**, **Upton** (James's wife was Mary Jane U
 
 ## 7. The Fort Payne puzzle
 
-Five weddings in this family were held in Fort Payne, DeKalb County, over eighty-five years — 1879,
-1941, 1951, 1960 and John's parents in 1964 — when the family mostly lived in Etowah County.
+**Partly answered already, 28 Dec 2026.** Joan has corrected this section: the project had described
+the 1951 and 1960 DeKalb entries as marriages of two of Leon's brothers, and Leon had one brother,
+Wilmer, who never married. Judine has separately said her own 1964 ceremony was in Etowah County.
+Both corrections are now in `people.md`.
 
-- Does she know why people went to Fort Payne to marry?
+What is left of it: several Jacobs marriages were **recorded** at the DeKalb courthouse over eighty-five
+years — 1879, 1941, 1964 and two unidentified entries in 1951 and 1960 — while the family mostly
+lived in Etowah County. A county index records where the **licence** was issued, not necessarily
+where the ceremony was held.
+
+- Does she know why people went over to Fort Payne for a licence?
 - Was she married there herself, and if so, why there?
+- **Which other DeKalb marriage information does she think is wrong?** She has said some of it is,
+  without saying which, and she is the best source we have.
+- Who were the 1951 and 1960 couples? Likely two of her own sisters — can she date their weddings?
 
-*John half-remembers a parent saying DeKalb didn't require a blood test. That can't explain 1879, and
-Alabama's blood-test law was statewide, so something else is going on.*
+*John half-remembers a parent saying DeKalb didn't require a blood test. A blood test is a
+licence-counter matter, so that fits the corrected picture better than it fitted the old one. It
+still can't explain 1879.*
 
 ## 8. Before hanging up
 
@@ -119,3 +130,17 @@ promoted to fact. That's the standard the rest of the file is built on and it sh
 **Note the difference between "I was told this as a child" and "I read this recently."** The first is
 evidence. The second is an echo of the record we already have. If only one thing gets established on
 this call, make it that distinction for the tribal ancestry.
+
+## 9. Wilmer — added 28 Dec 2026
+
+Joan raised him herself, so he is hers to tell. Her uncle, her father's only brother.
+
+Pvt. **Wilmer Edsel Jacobs**, called **Crickett** in the family, born 22 December 1924, drafted at
+eighteen out of farm work in June 1943, K Company of the 116th Infantry, ashore on Omaha Beach on
+D-Day, killed in action on 17 June 1944 at nineteen, brought home in 1952 and buried at Whitesboro.
+
+- What was he like? Does she remember him, or only remember him being talked about?
+- How did the family hear, and what did it do to her father?
+- Are there letters, photographs, or the telegram?
+- Does she know the Couvains detail from the family, or from something written?
+- Was anything kept — a flag, a Purple Heart, the 1952 reburial papers?
