@@ -144,3 +144,8 @@ D-Day, killed in action on 17 June 1944 at nineteen, brought home in 1952 and bu
 - Are there letters, photographs, or the telegram?
 - Does she know the Couvains detail from the family, or from something written?
 - Was anything kept — a flag, a Purple Heart, the 1952 reburial papers?
+
+**Answered already:** Leon was in the **Navy**, and served in the **Admiralty Islands** (John, 28 Dec
+2026). Don't ask the branch — ask instead whether anyone kept his **discharge paper**, which would
+name his ship or unit. That is the one document that would turn "the Admiralty Islands" into a berth,
+and the paid Navy muster rolls are the only other route.

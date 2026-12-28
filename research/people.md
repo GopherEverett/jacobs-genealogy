@@ -32,7 +32,20 @@ Find a Grave transcriptions and user-added tree links count as hints, not eviden
 - Birth: 14 May 1923, **Boaz, Alabama** [Confirmed: AL WWII Draft Registration Card, registered 30 Jun 1942 at Alabama City]
   (1946 discharge gives "Gadsden, Ala" — conflict; the draft card is earlier and self-reported)
 - Death: 27 Dec 2014; buried Whitesboro Cemetery, Etowah Co. [Likely: Find a Grave #140996020]
-- Military: discharged 5 Feb 1946, Memphis, Shelby Co., TN [Confirmed: Alabama Military Discharges ca.1819-1963]. Unit unknown.
+- Military: **UNITED STATES NAVY** [Family (John), 28 Dec 2026], corroborated independently by the
+  116th Infantry Roll of Honor entry for his brother Wilmer, which says Leon "served in the U.S. Navy".
+  **Served in the ADMIRALTY ISLANDS** [Family (John), 28 Dec 2026] — i.e. Manus and Los Negros, where
+  the US built an enormous fleet base at Seeadler Harbour from February 1944: Lombrum repair base with
+  drydocks big enough for battleships, five airfields, a 1,000-bed naval hospital at Lorengau, a
+  recreation centre for 10,000 men. It was the forward base for the Seventh Fleet, and the Navy ran it
+  until 1947. Ship or unit not yet known.
+- Discharged 5 Feb 1946, Memphis, Shelby Co., TN [Confirmed: Alabama Military Discharges ca.1819-1963].
+  The record gives no branch. Memphis in 1946 fits the Navy: the naval air station at Millington
+  outside Memphis ran a personnel separation centre. **An earlier draft of the family book said he was
+  discharged "from the army" — that word was this project's inference and was never in the record.**
+- To find his ship or unit: WWII Navy muster rolls, 1938-1949 (NARA microfilm; indexed on Ancestry,
+  Fold3 and MyHeritage, none of them free). His own discharge paper, if the family kept it, would name
+  the ship outright and is the cheapest route by far — worth asking Joan and John's father.
 - Married P5 15 Mar 1941, Fort Payne, DeKalb Co. (one index entry says 8 Mar 1941 Gadsden) [Likely]
 - Son of P8 General Jacobs and P9 Alma/Almer Bearden [Confirmed: 1941 marriage index names both parents; corroborated by 1930 and 1940 censuses]
 
@@ -85,9 +98,9 @@ Find a Grave transcriptions and user-added tree links count as hints, not eviden
   place without needing the date.
 - **Repatriated 1952 and buried at Whitesboro Cemetery**, with Leon, Lorene and many of the family
 - **Never married** [Family testimony: Joan]
-- CONFLICT to resolve: the roll of honor says his brother Leon "served in the U.S. Navy"; this file
-  has Leon discharged 5 Feb 1946 at Memphis per Alabama Military Discharges, which we read as Army.
-  One of the two is wrong. The discharge record is the better source; check which branch it names.
+- The roll of honor says his brother Leon "served in the U.S. Navy". **Resolved 28 Dec 2026: correct.**
+  John confirms Leon was in the Navy and served in the Admiralty Islands. The "Army" reading was this
+  project's own inference from a discharge record that names no branch.
 - To confirm from records: his draft card, the 1952 headstone application or repatriation paperwork,
   his Find A Grave memorial at Whitesboro, and the 1930/1940 censuses of the household.
 - 1940 Short Creek precinct 21; 1950 Duck Springs precinct 10, Etowah Co.
